@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bire Bir Kur'an-ı Kerim Dersleri | Akademik Takip & Veli Portalı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: {
+                            50: '#FDFBF7',
+                            100: '#FAF6EE',
+                            200: '#F3ECE0',
+                            300: '#E6DAC6',
+                            400: '#D4C2A3',
+                        },
+                        emeraldDeep: {
+                            700: '#2C5E4F',
+                            800: '#22473B',
+                            900: '#1E3A2F',
+                            950: '#13261F',
+                        },
+                        goldLeaf: {
+                            400: '#E2C06D',
+                            500: '#D4AF37',
+                            600: '#B8860B',
+                            700: '#926807',
+                        }
+                    },
+                    fontFamily: {
+                        serifTitle: ['"Cinzel"', '"Cormorant Garamond"', 'serif'],
+                        serifQuote: ['"Cormorant Garamond"', 'serif'],
+                        sansBody: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF6EE;
+            color: #1E3A2F;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(44, 94, 79, 0.06) 0%, transparent 45%);
+        }
+
+        /* Geleneksel İslami Geometrik İnce Desen Dokusu */
+        .islamic-pattern {
+            background-color: #FAF6EE;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23B8860B' stroke-width='0.6' stroke-opacity='0.14'%3E%3Cpath d='M30 0l8.66 15H21.34L30 0zm0 60l8.66-15H21.34L30 60zM0 30l15-8.66v17.32L0 30zm60 0l-15-8.66v17.32L60 30zM15 15l15-5 15 5 5 15-5 15-15 5-15-5-5-15 5-15z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .gold-border-card {
+            border: 1px solid rgba(184, 134, 11, 0.28);
+            box-shadow: 0 4px 20px -2px rgba(30, 58, 47, 0.06);
+        }
+
+        .gold-gradient-btn {
+            background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #9E7208 100%);
+            color: #FFFFFF;
+            transition: all 0.25s ease;
+        }
+        .gold-gradient-btn:hover {
+            filter: brightness(1.07);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(184, 134, 11, 0.3);
+        }
+
+        .emerald-gradient-header {
+            background: linear-gradient(135deg, #1E3A2F 0%, #2C5E4F 100%);
+        }
+
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3ECE0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C7B28A;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B8860B;
+        }
+
+        @keyframes pulseSubtle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.65; }
+        }
+        .ai-loading {
+            animation: pulseSubtle 1.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col islamic-pattern selection:bg-goldLeaf-500 selection:text-white">
+
+    <!-- Bildirim / Toast Mesaj Kutusu (alert() yerine kullanılır) -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. GİRİŞ VE ERİŞİM KONTROL EKRANI (Dışarıya Kapalı Özel Sistem)        -->
+    <!-- ===================================================================== -->
+    <div id="authScreen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+        <div class="max-w-lg w-full bg-parchment-50 rounded-3xl gold-border-card overflow-hidden relative shadow-2xl">
+            <!-- Üst Kemer ve Kandil Süslemesi -->
+            <div class="emerald-gradient-header pt-8 pb-7 px-6 text-center text-parchment-100 relative overflow-hidden">
+                <!-- Dekoratif İslami Kemer Çizgisi -->
+                <div class="absolute inset-0 opacity-15 pointer-events-none flex justify-between px-6">
+                    <svg class="w-12 h-28 text-goldLeaf-400" viewBox="0 0 64 140" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <line x1="32" y1="0" x2="32" y2="35"/>
+                        <path d="M22 35 H42 L48 52 L42 85 L32 98 L22 85 L16 52 Z" fill="rgba(212,175,55,0.25)"/>
+                        <circle cx="32" cy="60" r="6" fill="currentColor"/>
+                    </svg>
+                    <svg class="w-12 h-28 text-goldLeaf-400" viewBox="0 0 64 140" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <line x1="32" y1="0" x2="32" y2="35"/>
+                        <path d="M22 35 H42 L48 52 L42 85 L32 98 L22 85 L16 52 Z" fill="rgba(212,175,55,0.25)"/>
+                        <circle cx="32" cy="60" r="6" fill="currentColor"/>
+                    </svg>
+                </div>
+
+                <!-- Üst Motif -->
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-parchment-100/10 border border-goldLeaf-500/40 mb-3 text-goldLeaf-400">
+                    <!-- Rahle ve Kur'an İkonu -->
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="M2 6s4-2 10 0c6-2 10 0 10 0v11s-4-2-10 0c-6-2-10 0-10 0V6z"/>
+                        <path d="M12 6v11"/>
+                        <path d="M7 21l5-4 5 4"/>
+                    </svg>
+                </div>
+                <p class="text-xs tracking-[0.22em] uppercase text-goldLeaf-400 font-semibold mb-1">4 – 18 Yaş | Yüz Yüze & Çevrimiçi</p>
+                <h1 class="font-serifTitle text-2xl sm:text-3xl font-bold tracking-wide text-parchment-50 leading-tight">
+                    BİRE BİR KUR'AN-I KERİM DERSLERİ
+                </h1>
+                <p class="font-serifQuote italic text-base sm:text-lg text-parchment-200 mt-2">
+                    “Sizin en hayırlınız Kur’an’ı öğrenen ve öğretendir.”
+                </p>
+            </div>
+
+            <!-- Giriş Formu -->
+            <div class="p-6 sm:p-8">
+                <div class="flex items-center gap-2 bg-parchment-200/80 border border-goldLeaf-600/25 rounded-xl p-3 mb-6 text-xs sm:text-sm text-emeraldDeep-900">
+                    <svg class="w-5 h-5 text-goldLeaf-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                    <span>Bu platform yalnızca kayıtlı öğrencilerimizin velilerine ve ders öğretmenine özeldir. Dışarıdan erişime kapalıdır.</span>
+                </div>
+
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <label for="accessCodeInput" class="block text-sm font-semibold text-emeraldDeep-900 mb-1.5">
+                            Özel Erişim Anahtarınız (Öğretmen Şifresi veya Veli Kodu)
+                        </label>
+                        <div class="relative">
+                            <input type="password" id="accessCodeInput" required placeholder="Örn: OGRETMEN2026 veya VELI-AYSE"
+                                class="w-full px-4 py-3.5 rounded-xl bg-white border border-parchment-400 focus:border-goldLeaf-600 focus:ring-2 focus:ring-goldLeaf-500/20 outline-none text-emeraldDeep-950 font-medium transition">
+                            <button type="button" id="togglePasswordBtn" class="absolute right-3 top-1/2 -translate-y-1/2 text-emeraldDeep-700 hover:text-goldLeaf-600 p-1.5 text-xs font-semibold">
+                                Göster
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 px-5 rounded-xl gold-gradient-btn font-bold text-sm sm:text-base tracking-wide shadow-md flex items-center justify-center gap-2">
+                        <span>Sisteme Güvenli Giriş Yap</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Hızlı İnceleme / Demo Giriş Seçenekleri -->
+                <div class="mt-7 pt-5 border-t border-parchment-300">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-emeraldDeep-700 text-center mb-3">
+                        Hızlı Test & Önizleme Girişleri
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button type="button" onclick="quickLogin('OGRETMEN2026')" class="py-2.5 px-3 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-parchment-50 text-xs font-semibold transition flex items-center justify-center gap-2 shadow-sm">
+                            <svg class="w-4 h-4 text-goldLeaf-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            <span>Öğretmen (Yönetici) Girişi</span>
+                        </button>
+                        <button type="button" onclick="quickLogin('VELI-ZEYNEP')" class="py-2.5 px-3 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-emeraldDeep-900 border border-goldLeaf-600/30 text-xs font-semibold transition flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 text-goldLeaf-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                            <span>Örnek Veli Girişi (Zeynep)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. ANA UYGULAMA ARAYÜZÜ (Giriş Sonrası Açılır)                        -->
+    <!-- ===================================================================== -->
+    <div id="appShell" class="hidden flex-1 flex flex-col">
+        
+        <!-- Üst Navigasyon Barı -->
+        <header class="emerald-gradient-header text-parchment-50 shadow-lg sticky top-0 z-30 border-b border-goldLeaf-500/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 sm:h-20">
+                    <!-- Marka / Başlık -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-parchment-100/10 border border-goldLeaf-400/50 flex items-center justify-center text-goldLeaf-400 shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M2 6s4-2 10 0c6-2 10 0 10 0v11s-4-2-10 0c-6-2-10 0-10 0V6z"/>
+                                <path d="M12 6v11"/>
+                                <path d="M7 21l5-4 5 4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="font-serifTitle text-base sm:text-xl font-bold tracking-wide text-parchment-50 leading-none">
+                                BİRE BİR KUR'AN-I KERİM
+                            </h1>
+                            <p id="roleSubtitle" class="text-[11px] sm:text-xs text-goldLeaf-400 mt-1 font-medium">
+                                Öğretmen Yönetim & Pedagojik Takip Paneli
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Taraf: Rol Rozeti ve Çıkış -->
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <span id="activeUserBadge" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment-100/10 border border-goldLeaf-400/40 text-parchment-100">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span id="activeUserName">Yönetici Öğretmen</span>
+                        </span>
+                        <button onclick="logout()" class="px-3 py-2 rounded-xl bg-parchment-100/10 hover:bg-red-900/50 border border-parchment-100/20 text-xs sm:text-sm font-semibold text-parchment-100 transition flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                            <span>Çıkış</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Öğretmen Sekme Menüsü (Sadece Öğretmen Modunda Görünür) -->
+                <nav id="teacherNavTabs" class="flex gap-1 sm:gap-2 overflow-x-auto pb-2.5 pt-1 no-scrollbar">
+                    <button onclick="switchTeacherTab('dashboard')" data-tab="dashboard" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-goldLeaf-600 text-white shadow">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                        <span>Genel Bakış</span>
+                    </button>
+                    <button onclick="switchTeacherTab('curriculum')" data-tab="curriculum" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-parchment-200 hover:bg-parchment-100/10">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        <span>Müfredat, Seviye & AI Asistan</span>
+                    </button>
+                    <button onclick="switchTeacherTab('schedule')" data-tab="schedule" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-parchment-200 hover:bg-parchment-100/10">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span>Ders Takvimi & Teams</span>
+                    </button>
+                    <button onclick="switchTeacherTab('directory')" data-tab="directory" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-parchment-200 hover:bg-parchment-100/10">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        <span>Öğrenci & Veli Rehberi (Erişim Kontrolü)</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- ANA İÇERİK ALANI -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+            <!-- ============================================================= -->
+            <!-- ÖĞRETMEN GÖRÜNÜMÜ: 1. GENEL BAKIŞ (DASHBOARD)                 -->
+            <!-- ============================================================= -->
+            <section id="tab-dashboard" class="teacher-tab-section space-y-6">
+                <!-- Üst Hoş Geldiniz & Afiş Özeti Kartı -->
+                <div class="bg-parchment-50 rounded-2xl p-6 gold-border-card flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-goldLeaf-500/15 text-goldLeaf-700 text-xs font-bold tracking-wider uppercase mb-2">
+                            4 – 18 Yaş | Kişiye Özel Müfredat
+                        </span>
+                        <h2 class="font-serifTitle text-xl sm:text-2xl font-bold text-emeraldDeep-900">
+                            Hayırlı Dersler Hocam
+                        </h2>
+                        <p class="text-sm text-emeraldDeep-700 mt-1">
+                            Öğrencilerinizin Kur'an-ı Kerim, Tecvid, Sûre Ezberi, Değerler Eğitimi ve Siyer-i Nebî süreçlerini buradan yönetebilirsiniz.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button onclick="openStudentModal()" class="px-4 py-2.5 rounded-xl gold-gradient-btn text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            <span>Yeni Öğrenci & Veli Ekle</span>
+                        </button>
+                        <button onclick="openLessonModal()" class="px-4 py-2.5 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-parchment-50 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                            <svg class="w-4 h-4 text-goldLeaf-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span>Yeni Ders Planla</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- İstatistik Kartları -->
+                <div id="dashboardStatsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- JS ile doldurulacak -->
+                </div>
+
+                <!-- Yaş Grupları Dağılımı & Yaklaşan Dersler -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Yaş ve Seviye Özeti -->
+                    <div class="bg-parchment-50 rounded-2xl p-6 gold-border-card lg:col-span-1">
+                        <h3 class="font-serifTitle text-lg font-bold text-emeraldDeep-900 border-b border-parchment-300 pb-3 mb-4 flex items-center justify-between">
+                            <span>Yaş Gruplarına Göre Öğrenciler</span>
+                            <span class="text-xs font-sansBody font-semibold text-goldLeaf-700">4–18 Yaş</span>
+                        </h3>
+                        <div id="ageGroupBreakdown" class="space-y-3.5">
+                            <!-- JS ile doldurulacak -->
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-parchment-300">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-emeraldDeep-700 mb-2.5">Afişteki 7 Temel Ders Alanı</h4>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-parchment-200 text-emeraldDeep-900 text-xs font-medium">Tashih-i Huruf</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-parchment-200 text-emeraldDeep-900 text-xs font-medium">Elif-Bâ Harfleri</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-parchment-200 text-emeraldDeep-900 text-xs font-medium">Yüzüne Okuma</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-parchment-200 text-emeraldDeep-900 text-xs font-medium">Tecvid</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-parchment-200 text-emeraldDeep-900 text-xs font-medium">Sûre Ezber</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-parchment-200 text-emeraldDeep-900 text-xs font-medium">Değerler Eğitimi</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-parchment-200 text-emeraldDeep-900 text-xs font-medium">Siyer-i Nebî</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yaklaşan Dersler & Hızlı Teams Erişimi -->
+                    <div class="bg-parchment-50 rounded-2xl p-6 gold-border-card lg:col-span-2">
+                        <div class="flex items-center justify-between border-b border-parchment-300 pb-3 mb-4">
+                            <h3 class="font-serifTitle text-lg font-bold text-emeraldDeep-900">Yaklaşan Ders Programı</h3>
+                            <button onclick="switchTeacherTab('schedule')" class="text-xs font-bold text-goldLeaf-700 hover:underline">Tüm Takvimi Gör →</button>
+                        </div>
+                        <div id="dashboardUpcomingLessons" class="space-y-3">
+                            <!-- JS ile doldurulacak -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- ÖĞRETMEN GÖRÜNÜMÜ: 2. MÜFREDAT, SEVİYE TAKİBİ & AI ASİSTAN    -->
+            <!-- ============================================================= -->
+            <section id="tab-curriculum" class="teacher-tab-section hidden space-y-6">
+                <!-- Filtreleme Barı (Yaş ve Seviyeye Göre Ayrıştırma) -->
+                <div class="bg-parchment-50 rounded-2xl p-5 gold-border-card flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-serifTitle text-xl font-bold text-emeraldDeep-900">Öğrenci Gelişim, Seviye & Konu Takibi</h2>
+                        <p class="text-xs sm:text-sm text-emeraldDeep-700">Öğrencileri yaş ve seviyelerine göre filtreleyin, kaldıkları yeri ve öğretmen tavsiyelerini güncelleyin.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <select id="filterAgeGroup" onchange="renderCurriculumView()" class="px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-xs sm:text-sm font-semibold text-emeraldDeep-900 outline-none focus:border-goldLeaf-600">
+                            <option value="ALL">Tüm Yaş Grupları (4–18 Yaş)</option>
+                            <option value="4-6">4 – 6 Yaş (Okul Öncesi)</option>
+                            <option value="7-11">7 – 11 Yaş (İlkokul)</option>
+                            <option value="12-14">12 – 14 Yaş (Ortaokul)</option>
+                            <option value="15-18">15 – 18 Yaş (Lise)</option>
+                        </select>
+                        <select id="filterLevel" onchange="renderCurriculumView()" class="px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-xs sm:text-sm font-semibold text-emeraldDeep-900 outline-none focus:border-goldLeaf-600">
+                            <option value="ALL">Tüm Seviyeler</option>
+                            <option value="Başlangıç">Başlangıç Seviyesi</option>
+                            <option value="Orta">Orta Seviye</option>
+                            <option value="İleri">İleri Seviye</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Öğrenci Seçici Kartlar -->
+                <div id="curriculumStudentSelector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- JS ile doldurulacak -->
+                </div>
+
+                <!-- Seçili Öğrencinin Detaylı 7 Ders Müfredatı ve AI Asistanı -->
+                <div id="selectedStudentCurriculumDetail" class="space-y-6">
+                    <!-- JS ile doldurulacak -->
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- ÖĞRETMEN GÖRÜNÜMÜ: 3. DERS TAKVİMİ & MICROSOFT TEAMS          -->
+            <!-- ============================================================= -->
+            <section id="tab-schedule" class="teacher-tab-section hidden space-y-6">
+                <div class="bg-parchment-50 rounded-2xl p-5 sm:p-6 gold-border-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-serifTitle text-xl font-bold text-emeraldDeep-900">Bire Bir Ders Planı, Takvim & Uzaktan Eğitim</h2>
+                        <p class="text-xs sm:text-sm text-emeraldDeep-700">Hangi öğrencimizle hangi gün, saat ve tarihte ders yapacağınızı planlayın; çevrimiçi dersler için Microsoft Teams bağlantılarını yönetin.</p>
+                    </div>
+                    <button onclick="openLessonModal()" class="px-4 py-2.5 rounded-xl gold-gradient-btn text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Yeni Ders Randevusu Ekle</span>
+                    </button>
+                </div>
+
+                <!-- Takvim Filtreleri -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="setScheduleFilter('ALL')" id="schedFilter-ALL" class="sched-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emeraldDeep-900 text-white">Tümü</button>
+                    <button onclick="setScheduleFilter('Planlandı')" id="schedFilter-Planlandı" class="sched-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-parchment-200 text-emeraldDeep-900">Planlanan Dersler</button>
+                    <button onclick="setScheduleFilter('Tamamlandı')" id="schedFilter-Tamamlandı" class="sched-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-parchment-200 text-emeraldDeep-900">Tamamlananlar</button>
+                    <button onclick="setScheduleFilter('Çevrimiçi')" id="schedFilter-Çevrimiçi" class="sched-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-parchment-200 text-emeraldDeep-900">Çevrimiçi (Teams)</button>
+                </div>
+
+                <!-- Ders Listesi / Takvim Kartları -->
+                <div id="scheduleListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- JS ile doldurulacak -->
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- ÖĞRETMEN GÖRÜNÜMÜ: 4. ÖĞRENCİ & VELİ REHBERİ (AYRI SAYFA)     -->
+            <!-- ============================================================= -->
+            <section id="tab-directory" class="teacher-tab-section hidden space-y-6">
+                <div class="bg-parchment-50 rounded-2xl p-5 sm:p-6 gold-border-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-emeraldDeep-900 text-goldLeaf-400 text-[11px] font-bold uppercase tracking-wider mb-1">Gizli Kayıt & Erişim Kontrolü</span>
+                        <h2 class="font-serifTitle text-xl font-bold text-emeraldDeep-900">Öğrenci ve Veli İletişim & Yetki Rehberi</h2>
+                        <p class="text-xs sm:text-sm text-emeraldDeep-700">Öğrenci ve veli iletişim bilgileri bu özel sayfada saklanır. Hangi velinin sisteme giriş yapabileceğini buradan açıp kapatabilirsiniz.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="openTeacherPassModal()" class="px-3.5 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-emeraldDeep-900 border border-goldLeaf-600/30 text-xs font-bold transition">
+                            Öğretmen Şifresini Değiştir
+                        </button>
+                        <button onclick="openStudentModal()" class="px-4 py-2.5 rounded-xl gold-gradient-btn text-xs sm:text-sm font-bold flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                            <span>Yeni Öğrenci & Veli Kaydı</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Arama Kutusu -->
+                <div class="relative max-w-md">
+                    <input type="text" id="directorySearchInput" oninput="renderDirectoryView()" placeholder="Öğrenci adı, veli adı veya telefon ara..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-parchment-400 text-sm text-emeraldDeep-900 focus:border-goldLeaf-600 outline-none">
+                    <svg class="w-4 h-4 text-emeraldDeep-700 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+
+                <!-- Rehber Tablosu / Kartları -->
+                <div id="directoryCardsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- JS ile doldurulacak -->
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- VELİ PORTALI GÖRÜNÜMÜ (Salt Okunur Öğrenci Takip Ekranı)       -->
+            <!-- ============================================================= -->
+            <section id="parentPortalView" class="hidden space-y-6">
+                <!-- JS ile sadece giriş yapan velinin çocuğuna özel içerik render edilecek -->
+            </section>
+
+        </main>
+
+        <!-- Alt Bilgi (Footer) -->
+        <footer class="border-t border-parchment-300 bg-parchment-100/80 py-5 px-4 text-center text-xs text-emeraldDeep-700">
+            <p class="font-serifQuote italic text-base text-emeraldDeep-900 mb-1">“Sizin en hayırlınız Kur’an’ı öğrenen ve öğretendir.”</p>
+            <p>Bire Bir Kur'an-ı Kerim Özel Ders & Veli Bilgilendirme Sistemi • Tüm Hakları Saklıdır</p>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALLAR (Öğrenci Ekle/Düzenle, Ders Planla, AI Sonuç, Şifre)         -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. Öğrenci & Veli Kayıt / Düzenleme Modalı -->
+    <div id="studentModal" class="fixed inset-0 bg-emeraldDeep-950/60 backdrop-blur-sm z-40 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-parchment-50 rounded-2xl max-w-2xl w-full gold-border-card shadow-2xl overflow-hidden my-8">
+            <div class="emerald-gradient-header px-6 py-4 flex items-center justify-between text-parchment-50">
+                <h3 id="studentModalTitle" class="font-serifTitle text-lg font-bold">Yeni Öğrenci & Veli Kaydı</h3>
+                <button onclick="closeModal('studentModal')" class="text-parchment-200 hover:text-white p-1">✕</button>
+            </div>
+            <form id="studentForm" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <input type="hidden" id="editStudentId">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Öğrenci Adı Soyadı *</label>
+                        <input type="text" id="stName" required placeholder="Örn: Zeynep Sare Yılmaz" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Yaşı (4 – 18 Yaş) *</label>
+                        <input type="number" id="stAge" min="4" max="18" required placeholder="Örn: 9" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Genel Eğitim Seviyesi *</label>
+                        <select id="stLevel" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-sm">
+                            <option value="Başlangıç">Başlangıç Seviyesi</option>
+                            <option value="Orta">Orta Seviye</option>
+                            <option value="İleri">İleri Seviye</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Eğitim Şekli *</label>
+                        <select id="stMode" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-sm">
+                            <option value="Çevrimiçi">Çevrimiçi (Uzaktan Eğitim - Teams)</option>
+                            <option value="Yüz Yüze">Yüz Yüze Eğitim</option>
+                            <option value="Karma">Karma (Yüz Yüze & Çevrimiçi)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Veli Bilgileri Bölümü -->
+                <div class="p-4 rounded-xl bg-parchment-200/70 border border-goldLeaf-600/20 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-goldLeaf-700">Veli İletişim & Sisteme Erişim Kontrolü</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Veli Adı Soyadı *</label>
+                            <input type="text" id="stParentName" required placeholder="Örn: Fatma Yılmaz" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-400 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Veli Telefon Numarası *</label>
+                            <input type="tel" id="stParentPhone" required placeholder="05XX XXX XX XX" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-400 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Veli E-Posta (İsteğe Bağlı)</label>
+                            <input type="email" id="stParentEmail" placeholder="veli@ornek.com" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-400 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Veli Özel Giriş Kodu *</label>
+                            <input type="text" id="stAccessCode" required placeholder="Örn: VELI-ZEYNEP" class="w-full px-3 py-2 rounded-xl bg-white border border-goldLeaf-600 font-mono text-sm uppercase">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="text-xs font-semibold text-emeraldDeep-900">Veli Portalı Erişim İzni:</span>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="stAccessActive" checked class="w-4 h-4 accent-emeraldDeep-900">
+                            <span class="text-xs font-bold text-emeraldDeep-800">Erişim Aktif (Veli Giriş Yapabilir)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Sabit Microsoft Teams Ders Bağlantısı (Uzaktan Eğitim İçin)</label>
+                    <input type="url" id="stTeamsUrl" placeholder="https://teams.microsoft.com/l/meetup-join/..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-sm">
+                </div>
+
+                <div class="flex justify-end gap-2.5 pt-3 border-t border-parchment-300">
+                    <button type="button" onclick="closeModal('studentModal')" class="px-4 py-2.5 rounded-xl bg-parchment-200 text-emeraldDeep-900 text-xs font-bold">Vazgeç</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl gold-gradient-btn text-xs font-bold">Kaydet ve Güncelle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Ders Planlama / Takvim Modalı -->
+    <div id="lessonModal" class="fixed inset-0 bg-emeraldDeep-950/60 backdrop-blur-sm z-40 hidden items-center justify-center p-4">
+        <div class="bg-parchment-50 rounded-2xl max-w-lg w-full gold-border-card shadow-2xl overflow-hidden">
+            <div class="emerald-gradient-header px-6 py-4 flex items-center justify-between text-parchment-50">
+                <h3 id="lessonModalTitle" class="font-serifTitle text-lg font-bold">Bire Bir Ders Planla</h3>
+                <button onclick="closeModal('lessonModal')" class="text-parchment-200 hover:text-white p-1">✕</button>
+            </div>
+            <form id="lessonForm" class="p-6 space-y-4">
+                <input type="hidden" id="editLessonId">
+                <div>
+                    <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Öğrenci Seçin *</label>
+                    <select id="lsStudentId" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-sm"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Ders Tarihi *</label>
+                        <input type="date" id="lsDate" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Ders Saati *</label>
+                        <input type="time" id="lsTime" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Ders Ortamı *</label>
+                        <select id="lsMode" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-sm">
+                            <option value="Çevrimiçi">Çevrimiçi (Microsoft Teams)</option>
+                            <option value="Yüz Yüze">Yüz Yüze</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Durum</label>
+                        <select id="lsStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-sm">
+                            <option value="Planlandı">Planlandı</option>
+                            <option value="Tamamlandı">Tamamlandı</option>
+                            <option value="Ertelendi">Ertelendi / İptal</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">İşlenecek Odak Konu / Kavramlar</label>
+                    <input type="text" id="lsTopic" required placeholder="Örn: Medd-i Tabii, Bakara 1-15, İhlas Sûresi Ezberi" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Microsoft Teams Ders Linki (Çevrimiçi ise)</label>
+                    <input type="url" id="lsTeamsUrl" placeholder="Boş bırakılırsa öğrencinin sabit Teams linki kullanılır" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-sm">
+                </div>
+                <div class="flex justify-end gap-2.5 pt-3 border-t border-parchment-300">
+                    <button type="button" onclick="closeModal('lessonModal')" class="px-4 py-2.5 rounded-xl bg-parchment-200 text-emeraldDeep-900 text-xs font-bold">Vazgeç</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl gold-gradient-btn text-xs font-bold">Dersi Takvime Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Öğretmen Yönetici Şifresi Değiştirme Modalı -->
+    <div id="teacherPassModal" class="fixed inset-0 bg-emeraldDeep-950/60 backdrop-blur-sm z-40 hidden items-center justify-center p-4">
+        <div class="bg-parchment-50 rounded-2xl max-w-md w-full gold-border-card shadow-2xl overflow-hidden">
+            <div class="emerald-gradient-header px-6 py-4 flex items-center justify-between text-parchment-50">
+                <h3 class="font-serifTitle text-lg font-bold">Öğretmen Giriş Şifresini Güncelle</h3>
+                <button onclick="closeModal('teacherPassModal')" class="text-parchment-200 hover:text-white p-1">✕</button>
+            </div>
+            <form id="teacherPassForm" class="p-6 space-y-4">
+                <p class="text-xs text-emeraldDeep-700">Sisteme yönetici olarak giriş yaparken kullandığınız özel erişim anahtarını buradan değiştirebilirsiniz.</p>
+                <div>
+                    <label class="block text-xs font-bold text-emeraldDeep-900 mb-1">Yeni Öğretmen Erişim Şifresi</label>
+                    <input type="text" id="newTeacherPassInput" required minlength="4" placeholder="Yeni şifrenizi girin" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment-400 text-sm font-mono">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('teacherPassModal')" class="px-4 py-2 rounded-xl bg-parchment-200 text-xs font-bold">İptal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl gold-gradient-btn text-xs font-bold">Şifreyi Güncelle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. VERİ MODELİ VE BAŞLANGIÇ ÖRNEK VERİLERİ (Afişteki 7 Ders Alanı ile)
+        // =========================================================================
+        const SUBJECT_DEFINITIONS = [
+            { key: 'tashih', title: 'Tashih-i Huruf', desc: 'Harflerin mahreçleri ve sıfatlarıyla doğru telaffuzu' },
+            { key: 'elifba', title: 'Elif-Bâ Harfleri', desc: 'Harfleri tanıma, harekeler, cezm, şedde ve birleştirme' },
+            { key: 'yuzune', title: "Kur'an-ı Kerim'i Yüzüne Okuma", desc: 'Cüz, sayfa, akıcılık ve durak (vakıf-ibtida) takibi' },
+            { key: 'tecvid', title: 'Tecvid', desc: 'İzhar, İdgam, İklab, İhfa, Medler ve Kalkale kuralları' },
+            { key: 'ezber', title: 'Sûre Ezber Takibi', desc: 'Namaz sûreleri ve seçili aşr-ı şerif ezberleri' },
+            { key: 'degerler', title: 'Değerler Eğitimi', desc: 'Edep, sabır, doğruluk, anne-babaya saygı ve yardımlaşma' },
+            { key: 'siyer', title: 'Siyer-i Nebî', desc: 'Peygamber Efendimizin (s.a.v.) hayatı ve örnek ahlakı' }
+        ];
+
+        const DEFAULT_DATA = {
+            teacherPassword: 'OGRETMEN2026',
+            students: [
+                {
+                    id: 'st-1',
+                    name: 'Zeynep Sare Yılmaz',
+                    age: 9,
+                    level: 'Orta',
+                    mode: 'Çevrimiçi',
+                    parentName: 'Fatma Yılmaz',
+                    parentPhone: '0532 410 22 18',
+                    parentEmail: 'fatma.yilmaz@ornek.com',
+                    accessCode: 'VELI-ZEYNEP',
+                    accessActive: true,
+                    teamsUrl: 'https://teams.microsoft.com/l/meetup-join/zeynep-sare-kuran-dersi',
+                    subjects: {
+                        tashih: { level: 'İyi', progress: 75, whereWeLeft: 'Peltek harfler (Sâ, Zâl, Zı) ve kalın harf geçişleri çalışıldı.', concepts: 'Mahreç bölgeleri, Kalın-İnce harf ayrımı' },
+                        elifba: { level: 'Tamamlandı', progress: 100, whereWeLeft: 'Elif-Bâ cüzü başarıyla tamamlandı.', concepts: 'Harekeler, Tenvin, Cezm, Şedde' },
+                        yuzune: { level: 'Orta', progress: 60, whereWeLeft: '5. Cüz, 88. Sayfa (Nisâ Sûresi) son kalınan yer.', concepts: 'Akıcı okuma, Med uzatmalarına dikkat' },
+                        tecvid: { level: 'Gelişiyor', progress: 50, whereWeLeft: 'Medd-i Tabii ve Medd-i Muttasıl işlendi. Gelecek ders: Medd-i Munfasıl.', concepts: 'Med Harfleri, Medd-i Tabii, Medd-i Muttasıl' },
+                        ezber: { level: 'İyi', progress: 70, whereWeLeft: 'Fîl Sûresi ezberlendi, Kureyş Sûresi 3. ayette kalındı.', concepts: 'Nâs - Fîl arası sûreler, Sübhâneke' },
+                        degerler: { level: 'Çok İyi', progress: 85, whereWeLeft: 'Doğruluk (Sıdk) ve Emanete Riayet konusu hikâyelerle işlendi.', concepts: 'Sıdk, Emanet, Sofra ve Selam Adabı' },
+                        siyer: { level: 'İyi', progress: 65, whereWeLeft: 'Peygamberimizin (s.a.v.) çocukluk yılları ve Halime Annemiz dönemi.', concepts: 'Fil Vakası, Doğumu, Çocukluk Yılları' }
+                    },
+                    howWeStudy: 'Derslerimizin ilk 15 dakikasında yüzüne okuma ve tecvid uygulaması yapıyor, sonraki 15 dakikada yeni tecvid kuralı ve sûre ezberi çalışıyoruz. Son 10 dakikada ise Siyer ve Değerler Eğitimi üzerine sohbet ediyoruz.',
+                    teacherAdvice: 'Zeynep’in ses tonu ve mahreç yatkınlığı çok güzel. Yüzüne okurken acele etmeden med (uzatma) ölçülerine 1 elif miktarı dikkat etmesi okumasını çok daha güzelleştirecektir.',
+                    homeSupport: 'Her akşam yatmadan önce 10 dakika boyunca 88. sayfayı sesli tekrar etmesini ve Kureyş Sûresi’ni 5 kez dinleyip tekrarlamasını rica ediyorum.'
+                },
+                {
+                    id: 'st-2',
+                    name: 'Ömer Asaf Demir',
+                    age: 5,
+                    level: 'Başlangıç',
+                    mode: 'Yüz Yüze',
+                    parentName: 'Mehmet Demir',
+                    parentPhone: '0544 892 33 45',
+                    parentEmail: 'mehmet.demir@ornek.com',
+                    accessCode: 'VELI-OMER',
+                    accessActive: true,
+                    teamsUrl: '',
+                    subjects: {
+                        tashih: { level: 'Başlangıç', progress: 40, whereWeLeft: 'Boğaz harflerinden Hâ ve Ayn sesleri oyunlarla taklit ediliyor.', concepts: 'Ses farkındalığı, Harf sesleri' },
+                        elifba: { level: 'Gelişiyor', progress: 45, whereWeLeft: 'Elif-Bâ 12. Sayfa: Dâl, Zâl, Râ, Zây harfleri tanındı.', concepts: 'Elif’ten Zây’a kadar harflerin şekilleri' },
+                        yuzune: { level: 'Hazırlık', progress: 15, whereWeLeft: 'Harfleri tanıdıktan sonra harekeli okuma aşamasına geçilecek.', concepts: 'Kur’an’a sevgi ve saygı' },
+                        tecvid: { level: 'Hazırlık', progress: 10, whereWeLeft: 'Yaş grubuna uygun olarak kulak aşinalığı oluşturuluyor.', concepts: 'Güzel telaffuz dinletileri' },
+                        ezber: { level: 'İyi', progress: 55, whereWeLeft: 'İhlâs ve Kevser Sûreleri tamamlandı. Felak Sûresi 2. ayetteyiz.', concepts: 'Besmele, Kevser, İhlâs, Rabbenâ Âtinâ' },
+                        degerler: { level: 'Çok İyi', progress: 80, whereWeLeft: 'Anne-babaya iyilik, paylaşmak ve teşekkür etme adabı.', concepts: 'Paylaşma, Şükür, Nezaket' },
+                        siyer: { level: 'İyi', progress: 50, whereWeLeft: 'Peygamberimizin çocuklara ve hayvanlara olan sevgisi anlatıldı.', concepts: 'Merhamet, Çocuk Sevgisi' }
+                    },
+                    howWeStudy: '4-6 yaş okul öncesi pedagojisine uygun olarak renkli harf kartları, boyama etkinlikleri ve kısa hikâyelerle 30 dakikalık eğlenceli oturumlar yapıyoruz.',
+                    teacherAdvice: 'Ömer Asaf görsel hafızası çok güçlü bir öğrencimiz. Harfleri nesnelere benzeterek öğrenmeyi çok seviyor.',
+                    homeSupport: 'Evde gün içinde kısa sûreleri sesli okuyarak eşlik etmeniz ve öğrendiği harfleri oyun hamuru ile şekillendirmeniz kalıcılığı artıracaktır.'
+                },
+                {
+                    id: 'st-3',
+                    name: 'Emirhan Kaya',
+                    age: 13,
+                    level: 'İleri',
+                    mode: 'Çevrimiçi',
+                    parentName: 'Ayşe Kaya',
+                    parentPhone: '0505 711 90 12',
+                    parentEmail: 'ayse.kaya@ornek.com',
+                    accessCode: 'VELI-EMIRHAN',
+                    accessActive: true,
+                    teamsUrl: 'https://teams.microsoft.com/l/meetup-join/emirhan-kaya-tecvid-ezber',
+                    subjects: {
+                        tashih: { level: 'Çok İyi', progress: 90, whereWeLeft: 'Dad ve Zı harflerinin sıfatları (İstitâle) üzerinde duruldu.', concepts: 'Sıfat-ı Lâzıme, Harf Mahreçleri' },
+                        elifba: { level: 'Tamamlandı', progress: 100, whereWeLeft: 'Tamamlandı.', concepts: 'Tüm Elif-Bâ kuralları' },
+                        yuzune: { level: 'İleri', progress: 85, whereWeLeft: '18. Cüz, 345. Sayfa (Mü’minûn Sûresi) hatim takibi.', concepts: 'Hatim, Mukabele usulü okuma, Secde ayetleri' },
+                        tecvid: { level: 'İleri', progress: 82, whereWeLeft: 'İdgam-ı Bilâ Gunne ve İklab uygulamaları bitti. Gelecek: İzhar-ı Şefevî.', concepts: 'Tenvin ve Sakin Nun kuralları, Kalkale, Râ hükümleri' },
+                        ezber: { level: 'İyi', progress: 75, whereWeLeft: 'Amme (Nebe) Sûresi 1-25. ayetler ezberlendi.', concepts: 'Duha’dan Nâs’a kadar tüm sûreler + Nebe Sûresi' },
+                        degerler: { level: 'İyi', progress: 80, whereWeLeft: 'Gençlikte sorumluluk bilinci, zaman yönetimi ve istikamet.', concepts: 'Sorumluluk, Vefa, İhlas' },
+                        siyer: { level: 'İyi', progress: 78, whereWeLeft: 'Mekke’den Medine’ye Hicret ve Medine Vesikası.', concepts: 'Risalet, Hicret, Kardeşlik Hukuku' }
+                    },
+                    howWeStudy: 'Hatim okuması sırasında karşılaştığımız her kelimenin tecvid tahlilini birlikte yapıyor, ardından Nebe Sûresi ezber dinletisi gerçekleştiriyoruz.',
+                    teacherAdvice: 'Emirhan tecvid kurallarını teorik olarak biliyor; artık okuma esnasında otomatik uygulama hızı çok iyi seviyeye ulaştı.',
+                    homeSupport: 'Ezberlediği Nebe Sûresi ayetlerini namazlarında okuması ve haftada 2 gün 2’şer sayfa sesli yüzüne okuma yapması yeterlidir.'
+                },
+                {
+                    id: 'st-4',
+                    name: 'Elif Naz Şahin',
+                    age: 16,
+                    level: 'Orta',
+                    mode: 'Çevrimiçi',
+                    parentName: 'Hatice Şahin',
+                    parentPhone: '0533 650 77 89',
+                    parentEmail: 'hatice.sahin@ornek.com',
+                    accessCode: 'VELI-ELIFNAZ',
+                    accessActive: true,
+                    teamsUrl: 'https://teams.microsoft.com/l/meetup-join/elifnaz-sahin-ders',
+                    subjects: {
+                        tashih: { level: 'İyi', progress: 72, whereWeLeft: 'İnce-kalın harf geçişlerinde ses kalitesini koruma.', concepts: 'Tefhim ve Terkik' },
+                        elifba: { level: 'Tamamlandı', progress: 100, whereWeLeft: 'Tamamlandı.', concepts: 'Tamamlandı' },
+                        yuzune: { level: 'Orta', progress: 65, whereWeLeft: '11. Cüz, 210. Sayfa (Yûnus Sûresi) kalınan yer.', concepts: 'Vakıf işaretleri (Duraklar) ve anlam bütünlüğü' },
+                        tecvid: { level: 'Orta', progress: 68, whereWeLeft: 'Medd-i Lâzım ve Medd-i Ârız örnekleri Kur’an üzerinden bulundu.', concepts: 'Med çeşitleri, Zamir (Hâ) uzatması' },
+                        ezber: { level: 'Orta', progress: 60, whereWeLeft: 'Mülk (Tebâreke) Sûresi ilk 10 ayet tamamlandı.', concepts: 'Namaz sûreleri + Mülk Sûresi' },
+                        degerler: { level: 'Çok İyi', progress: 90, whereWeLeft: 'Kur’an ahlakı, empati ve dijital dünyada edep.', concepts: 'Haya, Merhamet, Bilinçli Gençlik' },
+                        siyer: { level: 'İyi', progress: 75, whereWeLeft: 'Veda Hutbesi’nin evrensel mesajları incelendi.', concepts: 'Mekke’nin Fethi, Veda Haccı' }
+                    },
+                    howWeStudy: 'Yüzüne okuma ile birlikte okuduğumuz ayetlerin kısa meal ve tefsir dokunuşlarına da yer vererek anlam dünyasını zenginleştiriyoruz.',
+                    teacherAdvice: 'Sınav temposuna rağmen derslere düzenli katılımı takdire şayan. Mülk Sûresi ezberini küçük parçalara bölerek ilerliyoruz.',
+                    homeSupport: 'Ders günlerinden bir gün önce 15 dakikalık ayet tekrarı yapması için uygun bir çalışma ortamı sağlanması destekleyici olacaktır.'
+                }
+            ],
+            lessons: [
+                {
+                    id: 'ls-1',
+                    studentId: 'st-1',
+                    date: '2026-12-01',
+                    time: '17:00',
+                    mode: 'Çevrimiçi',
+                    status: 'Planlandı',
+                    topic: 'Medd-i Munfasıl, Nisâ Sûresi 89-92. Sayfalar & Kureyş Sûresi',
+                    teamsUrl: 'https://teams.microsoft.com/l/meetup-join/zeynep-sare-kuran-dersi'
+                },
+                {
+                    id: 'ls-2',
+                    studentId: 'st-2',
+                    date: '2026-12-02',
+                    time: '15:30',
+                    mode: 'Yüz Yüze',
+                    status: 'Planlandı',
+                    topic: 'Elif-Bâ 13. Sayfa (Sîn-Şîn), Felak Sûresi & Paylaşma Değeri',
+                    teamsUrl: ''
+                },
+                {
+                    id: 'ls-3',
+                    studentId: 'st-3',
+                    date: '2026-12-03',
+                    time: '19:30',
+                    mode: 'Çevrimiçi',
+                    status: 'Planlandı',
+                    topic: 'İzhar-ı Şefevî, Mü’minûn Sûresi 346. Sayfa & Nebe Sûresi Ezber',
+                    teamsUrl: 'https://teams.microsoft.com/l/meetup-join/emirhan-kaya-tecvid-ezber'
+                },
+                {
+                    id: 'ls-4',
+                    studentId: 'st-4',
+                    date: '2026-12-04',
+                    time: '18:15',
+                    mode: 'Çevrimiçi',
+                    status: 'Planlandı',
+                    topic: 'Yûnus Sûresi 211. Sayfa, Mülk Sûresi 11-15. Ayetler',
+                    teamsUrl: 'https://teams.microsoft.com/l/meetup-join/elifnaz-sahin-ders'
+                }
+            ]
+        };
+
+        // =========================================================================
+        // 2. DURUM YÖNETİMİ (STATE) VE KALICILIK (LOCALSTORAGE)
+        // =========================================================================
+        let appData = loadAppData();
+        let currentSession = null; // { role: 'teacher' | 'parent', studentId?: string }
+        let selectedStudentIdForCurriculum = appData.students[0]?.id || null;
+        let currentScheduleFilter = 'ALL';
+
+        function loadAppData() {
+            try {
+                const saved = localStorage.getItem('kuran_ozel_ders_sistemi_v1');
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+            } catch (e) {
+                console.warn('Yerel veri okunamadı, varsayılan veriler yüklendi.');
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+
+        function saveAppData() {
+            try {
+                localStorage.setItem('kuran_ozel_ders_sistemi_v1', JSON.stringify(appData));
+            } catch (e) {
+                showToast('Veri kaydedilirken bir uyarı oluştu.', 'warning');
+            }
+        }
+
+        // =========================================================================
+        // 3. BİLDİRİM SİSTEMİ (TOAST) VE YARDIMCI FONKSİYONLAR
+        // =========================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-red-900 border-red-400 text-white' :
+                            type === 'warning' ? 'bg-amber-900 border-amber-400 text-white' :
+                            'bg-emeraldDeep-900 border-goldLeaf-500 text-parchment-50';
+            
+            toast.className = `pointer-events-auto p-3.5 rounded-xl border shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300 ${bgClass}`;
+            toast.innerHTML = `
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()" class="text-xs opacity-75 hover:opacity-100">✕</button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentElement) toast.remove();
+            }, 4200);
+        }
+
+        function getAgeCategory(age) {
+            if (age <= 6) return { code: '4-6', label: '4–6 Yaş (Okul Öncesi)' };
+            if (age <= 11) return { code: '7-11', label: '7–11 Yaş (İlkokul)' };
+            if (age <= 14) return { code: '12-14', label: '12–14 Yaş (Ortaokul)' };
+            return { code: '15-18', label: '15–18 Yaş (Lise)' };
+        }
+
+        function formatTurkishDate(dateStr) {
+            if (!dateStr) return '-';
+            const [y, m, d] = dateStr.split('-');
+            const months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+            const days = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+            const dateObj = new Date(Number(y), Number(m) - 1, Number(d));
+            const dayName = days[dateObj.getDay()];
+            return `${d} ${months[Number(m) - 1]} ${y} • ${dayName}`;
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        // =========================================================================
+        // 4. KİMLİK DOĞRULAMA VE ERİŞİM KONTROLÜ (ÖĞRETMEN & VELİ)
+        // =========================================================================
+        document.getElementById('togglePasswordBtn').addEventListener('click', function() {
+            const input = document.getElementById('accessCodeInput');
+            if (input.type === 'password') {
+                input.type = 'text';
+                this.textContent = 'Gizle';
+            } else {
+                input.type = 'password';
+                this.textContent = 'Göster';
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const code = document.getElementById('accessCodeInput').value.trim();
+            authenticateUser(code);
+        });
+
+        function quickLogin(code) {
+            document.getElementById('accessCodeInput').value = code;
+            authenticateUser(code);
+        }
+
+        function authenticateUser(code) {
+            if (!code) return;
+
+            // 1. Öğretmen (Yönetici) Kontrolü
+            if (code === appData.teacherPassword) {
+                currentSession = { role: 'teacher' };
+                enterApplication();
+                showToast('Hoş geldiniz Hocam. Yönetici yetkisiyle giriş yapıldı.');
+                return;
+            }
+
+            // 2. Veli Kontrolü (Büyük/küçük harf duyarsız kod eşleşmesi)
+            const matchedStudent = appData.students.find(s => s.accessCode.toUpperCase() === code.toUpperCase());
+            if (matchedStudent) {
+                if (!matchedStudent.accessActive) {
+                    showToast('Bu veli erişim kodu öğretmen tarafından geçici olarak pasif hale getirilmiştir.', 'error');
+                    return;
+                }
+                currentSession = { role: 'parent', studentId: matchedStudent.id };
+                enterApplication();
+                showToast(`Hoş geldiniz Sayın ${matchedStudent.parentName}.`);
+                return;
+            }
+
+            showToast('Geçersiz erişim kodu! Lütfen öğretmeninizden aldığınız özel kodu kontrol ediniz.', 'error');
+        }
+
+        function enterApplication() {
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('hidden');
+
+            if (currentSession.role === 'teacher') {
+                document.getElementById('roleSubtitle').textContent = 'Öğretmen Yönetim & Pedagojik Takip Paneli';
+                document.getElementById('activeUserName').textContent = 'Yönetici Öğretmen';
+                document.getElementById('teacherNavTabs').classList.remove('hidden');
+                document.getElementById('parentPortalView').classList.add('hidden');
+                switchTeacherTab('dashboard');
+            } else {
+                const student = appData.students.find(s => s.id === currentSession.studentId);
+                document.getElementById('roleSubtitle').textContent = 'Veli Bilgilendirme & Öğrenci Gelişim Portalı';
+                document.getElementById('activeUserName').textContent = `Veli: ${student ? student.parentName : ''}`;
+                document.getElementById('teacherNavTabs').classList.add('hidden');
+                document.querySelectorAll('.teacher-tab-section').forEach(sec => sec.classList.add('hidden'));
+                document.getElementById('parentPortalView').classList.remove('hidden');
+                renderParentPortal(student);
+            }
+        }
+
+        function logout() {
+            currentSession = null;
+            document.getElementById('accessCodeInput').value = '';
+            document.getElementById('appShell').classList.add('hidden');
+            document.getElementById('authScreen').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // 5. ÖĞRETMEN SEKMELERİ VE GENEL BAKIŞ (DASHBOARD)
+        // =========================================================================
+        function switchTeacherTab(tabName) {
+            document.querySelectorAll('.teacher-tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-goldLeaf-600 text-white shadow';
+                } else {
+                    btn.className = 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-parchment-200 hover:bg-parchment-100/10';
+                }
+            });
+
+            if (tabName === 'dashboard') renderDashboard();
+            if (tabName === 'curriculum') renderCurriculumView();
+            if (tabName === 'schedule') renderScheduleView();
+            if (tabName === 'directory') renderDirectoryView();
+        }
+
+        function renderDashboard() {
+            const totalStudents = appData.students.length;
+            const onlineStudents = appData.students.filter(s => s.mode === 'Çevrimiçi' || s.mode === 'Karma').length;
+            const activeParents = appData.students.filter(s => s.accessActive).length;
+            const plannedLessons = appData.lessons.filter(l => l.status === 'Planlandı').length;
+
+            // Üst 4 İstatistik Kartı
+            document.getElementById('dashboardStatsGrid').innerHTML = `
+                <div class="bg-parchment-50 rounded-2xl p-5 gold-border-card">
+                    <p class="text-xs font-semibold text-emeraldDeep-700 uppercase tracking-wider">Toplam Öğrenci</p>
+                    <div class="flex items-end justify-between mt-2">
+                        <span class="font-serifTitle text-3xl font-bold text-emeraldDeep-900">${totalStudents}</span>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-emeraldDeep-900/10 text-emeraldDeep-900 font-semibold">4–18 Yaş</span>
+                    </div>
+                </div>
+                <div class="bg-parchment-50 rounded-2xl p-5 gold-border-card">
+                    <p class="text-xs font-semibold text-emeraldDeep-700 uppercase tracking-wider">Planlanan Dersler</p>
+                    <div class="flex items-end justify-between mt-2">
+                        <span class="font-serifTitle text-3xl font-bold text-goldLeaf-700">${plannedLessons}</span>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-goldLeaf-500/15 text-goldLeaf-700 font-semibold">Aktif Takvim</span>
+                    </div>
+                </div>
+                <div class="bg-parchment-50 rounded-2xl p-5 gold-border-card">
+                    <p class="text-xs font-semibold text-emeraldDeep-700 uppercase tracking-wider">Çevrimiçi (Teams)</p>
+                    <div class="flex items-end justify-between mt-2">
+                        <span class="font-serifTitle text-3xl font-bold text-emeraldDeep-900">${onlineStudents}</span>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-blue-900/10 text-blue-900 font-semibold">Uzaktan Eğitim</span>
+                    </div>
+                </div>
+                <div class="bg-parchment-50 rounded-2xl p-5 gold-border-card">
+                    <p class="text-xs font-semibold text-emeraldDeep-700 uppercase tracking-wider">Yetkili Veli Erişimi</p>
+                    <div class="flex items-end justify-between mt-2">
+                        <span class="font-serifTitle text-3xl font-bold text-emeraldDeep-900">${activeParents} / ${totalStudents}</span>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-emerald-800/15 text-emerald-900 font-semibold">Kapalı Sistem</span>
+                    </div>
+                </div>
+            `;
+
+            // Yaş Gruplarına Göre Dağılım
+            const groups = [
+                { code: '4-6', label: '4–6 Yaş (Okul Öncesi)' },
+                { code: '7-11', label: '7–11 Yaş (İlkokul)' },
+                { code: '12-14', label: '12–14 Yaş (Ortaokul)' },
+                { code: '15-18', label: '15–18 Yaş (Lise)' }
+            ];
+
+            document.getElementById('ageGroupBreakdown').innerHTML = groups.map(g => {
+                const count = appData.students.filter(s => getAgeCategory(s.age).code === g.code).length;
+                const pct = totalStudents > 0 ? Math.round((count / totalStudents) * 100) : 0;
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-emeraldDeep-900">${g.label}</span>
+                            <span class="text-goldLeaf-700">${count} Öğrenci</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-parchment-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-emeraldDeep-800 rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Yaklaşan Dersler
+            const upcoming = appData.lessons
+                .filter(l => l.status === 'Planlandı')
+                .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
+                .slice(0, 4);
+
+            const container = document.getElementById('dashboardUpcomingLessons');
+            if (upcoming.length === 0) {
+                container.innerHTML = `<p class="text-sm text-emeraldDeep-700 py-4 text-center">Şu an planlanmış yaklaşan ders bulunmuyor.</p>`;
+                return;
+            }
+
+            container.innerHTML = upcoming.map(lesson => {
+                const st = appData.students.find(s => s.id === lesson.studentId);
+                if (!st) return '';
+                const teamsLink = lesson.teamsUrl || st.teamsUrl;
+                return `
+                    <div class="p-4 rounded-xl bg-white border border-parchment-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-bold text-sm text-emeraldDeep-950">${st.name}</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded-md bg-parchment-200 text-emeraldDeep-800 font-semibold">${st.age} Yaş • ${st.level}</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded-md ${lesson.mode === 'Çevrimiçi' ? 'bg-indigo-50 text-indigo-800 border border-indigo-200' : 'bg-amber-50 text-amber-900 border border-amber-200'} font-semibold">
+                                    ${lesson.mode}
+                                </span>
+                            </div>
+                            <p class="text-xs text-goldLeaf-700 font-semibold mt-1">📅 ${formatTurkishDate(lesson.date)} — ⏰ ${lesson.time}</p>
+                            <p class="text-xs text-emeraldDeep-700 mt-0.5">Konu: ${lesson.topic}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${lesson.mode === 'Çevrimiçi' && teamsLink ? `
+                                <a href="${teamsLink}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-[#4B53BC] hover:bg-[#3e45a3] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                                    <span>Teams'e Katıl</span>
+                                </a>
+                            ` : ''}
+                            <button onclick="openCurriculumForStudent('${st.id}')" class="px-3 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-emeraldDeep-900 text-xs font-bold transition">
+                                Müfredat
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openCurriculumForStudent(studentId) {
+            selectedStudentIdForCurriculum = studentId;
+            switchTeacherTab('curriculum');
+        }
+
+        // =========================================================================
+        // 6. ÖĞRENCİ GELİŞİM, SEVİYE & MÜFREDAT TAKİBİ + GEMINI AI ASİSTANI
+        // =========================================================================
+        function renderCurriculumView() {
+            const ageFilter = document.getElementById('filterAgeGroup').value;
+            const levelFilter = document.getElementById('filterLevel').value;
+
+            const filteredStudents = appData.students.filter(st => {
+                const ageMatch = ageFilter === 'ALL' || getAgeCategory(st.age).code === ageFilter;
+                const levelMatch = levelFilter === 'ALL' || st.level === levelFilter;
+                return ageMatch && levelMatch;
+            });
+
+            const selectorContainer = document.getElementById('curriculumStudentSelector');
+            if (filteredStudents.length === 0) {
+                selectorContainer.innerHTML = `<div class="col-span-full bg-parchment-50 p-6 rounded-2xl text-center text-sm text-emeraldDeep-700 gold-border-card">Seçilen yaş veya seviye filtresine uygun öğrenci bulunamadı.</div>`;
+                document.getElementById('selectedStudentCurriculumDetail').innerHTML = '';
+                return;
+            }
+
+            if (!filteredStudents.some(s => s.id === selectedStudentIdForCurriculum)) {
+                selectedStudentIdForCurriculum = filteredStudents[0].id;
+            }
+
+            selectorContainer.innerHTML = filteredStudents.map(st => {
+                const isSelected = st.id === selectedStudentIdForCurriculum;
+                return `
+                    <button onclick="selectCurriculumStudent('${st.id}')" class="text-left p-4 rounded-2xl transition border ${isSelected ? 'bg-emeraldDeep-900 text-parchment-50 border-goldLeaf-500 shadow-lg' : 'bg-parchment-50 text-emeraldDeep-900 border-parchment-300 hover:border-goldLeaf-500'}">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-sm truncate">${st.name}</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full ${isSelected ? 'bg-goldLeaf-500 text-emeraldDeep-950 font-bold' : 'bg-parchment-200 text-emeraldDeep-800 font-semibold'}">
+                                ${st.age} Yaş
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2 text-xs ${isSelected ? 'text-parchment-200' : 'text-emeraldDeep-700'}">
+                            <span>Seviye: <strong>${st.level}</strong></span>
+                            <span>${st.mode}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            const student = filteredStudents.find(s => s.id === selectedStudentIdForCurriculum);
+            renderSelectedStudentDetail(student);
+        }
+
+        function selectCurriculumStudent(id) {
+            selectedStudentIdForCurriculum = id;
+            renderCurriculumView();
+        }
+
+        function renderSelectedStudentDetail(student) {
+            if (!student) return;
+            const ageCat = getAgeCategory(student.age);
+
+            const subjectsHtml = SUBJECT_DEFINITIONS.map(subj => {
+                const data = student.subjects[subj.key] || { level: 'Başlangıç', progress: 0, whereWeLeft: '', concepts: '' };
+                return `
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-parchment-300 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h4 class="font-serifTitle text-base font-bold text-emeraldDeep-900">${subj.title}</h4>
+                                <p class="text-[11px] text-emeraldDeep-700">${subj.desc}</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <select id="subj-level-${subj.key}" class="px-2.5 py-1 rounded-lg bg-parchment-100 border border-parchment-400 text-xs font-bold text-emeraldDeep-900">
+                                    <option value="Hazırlık" ${data.level === 'Hazırlık' ? 'selected' : ''}>Hazırlık</option>
+                                    <option value="Başlangıç" ${data.level === 'Başlangıç' ? 'selected' : ''}>Başlangıç</option>
+                                    <option value="Gelişiyor" ${data.level === 'Gelişiyor' ? 'selected' : ''}>Gelişiyor</option>
+                                    <option value="Orta" ${data.level === 'Orta' ? 'selected' : ''}>Orta</option>
+                                    <option value="İyi" ${data.level === 'İyi' ? 'selected' : ''}>İyi</option>
+                                    <option value="Çok İyi" ${data.level === 'Çok İyi' ? 'selected' : ''}>Çok İyi</option>
+                                    <option value="İleri" ${data.level === 'İleri' ? 'selected' : ''}>İleri</option>
+                                    <option value="Tamamlandı" ${data.level === 'Tamamlandı' ? 'selected' : ''}>Tamamlandı</option>
+                                </select>
+                                <div class="flex items-center gap-1 bg-parchment-100 px-2 py-1 rounded-lg border border-parchment-400">
+                                    <span class="text-[11px] font-bold text-goldLeaf-700">%</span>
+                                    <input type="number" id="subj-prog-${subj.key}" min="0" max="100" value="${data.progress}" class="w-11 text-xs font-bold text-emeraldDeep-900 bg-transparent outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- İlerleme Çubuğu -->
+                        <div class="w-full h-2 bg-parchment-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-emeraldDeep-800 to-goldLeaf-600 rounded-full transition-all" style="width: ${data.progress}%"></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-goldLeaf-700 mb-1">Nerede Kaldık? (Son Durum)</label>
+                                <textarea id="subj-left-${subj.key}" rows="2" class="w-full p-2.5 rounded-xl bg-parchment-50 border border-parchment-300 text-xs text-emeraldDeep-950 focus:border-goldLeaf-600 outline-none">${data.whereWeLeft}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-emeraldDeep-700 mb-1">İşlenen Konu & Kavramlar</label>
+                                <textarea id="subj-concepts-${subj.key}" rows="2" class="w-full p-2.5 rounded-xl bg-parchment-50 border border-parchment-300 text-xs text-emeraldDeep-950 focus:border-goldLeaf-600 outline-none">${data.concepts}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('selectedStudentCurriculumDetail').innerHTML = `
+                <!-- Öğrenci Üst Bilgi & Yapay Zeka Asistanı Barı -->
+                <div class="bg-parchment-50 rounded-2xl p-6 gold-border-card space-y-5">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-parchment-300 pb-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="font-serifTitle text-2xl font-bold text-emeraldDeep-900">${student.name}</h3>
+                                <span class="px-3 py-1 rounded-full bg-emeraldDeep-900 text-goldLeaf-400 text-xs font-bold">${ageCat.label}</span>
+                                <span class="px-3 py-1 rounded-full bg-goldLeaf-500/20 text-goldLeaf-700 text-xs font-bold">Genel Seviye: ${student.level}</span>
+                            </div>
+                            <p class="text-xs text-emeraldDeep-700 mt-1.5">
+                                Veli: <strong>${student.parentName}</strong> • Eğitim Şekli: <strong>${student.mode}</strong>
+                                ${student.teamsUrl ? `• <a href="${student.teamsUrl}" target="_blank" class="text-[#4B53BC] font-bold underline">Microsoft Teams Ders Odasını Aç</a>` : ''}
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button type="button" onclick="generateAIPedagogicalPlan('${student.id}')" id="aiGenerateBtn" class="px-4 py-2.5 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-goldLeaf-400 border border-goldLeaf-500/50 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                <span>Yapay Zeka ile Tavsiye & Plan Üret</span>
+                            </button>
+                            <button type="button" onclick="saveStudentCurriculum('${student.id}')" class="px-5 py-2.5 rounded-xl gold-gradient-btn text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span>Değişiklikleri Kaydet</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Yapay Zeka Pedagojik Asistan Çıktı Kutusu -->
+                    <div id="aiAssistantBox" class="hidden rounded-2xl bg-gradient-to-br from-emeraldDeep-950 to-emeraldDeep-900 text-parchment-50 p-5 border border-goldLeaf-500/50 shadow-inner space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-goldLeaf-400 font-serifTitle font-bold text-sm sm:text-base">
+                                <span>✨ Yapay Zeka Pedagojik Değerlendirme & Öneri Taslağı</span>
+                            </div>
+                            <button onclick="document.getElementById('aiAssistantBox').classList.add('hidden')" class="text-xs text-parchment-300 hover:text-white">Kapat ✕</button>
+                        </div>
+                        <div id="aiAssistantContent" class="text-xs sm:text-sm text-parchment-100 leading-relaxed whitespace-pre-line"></div>
+                        <div id="aiApplyActions" class="hidden pt-2 border-t border-parchment-100/15 flex flex-wrap gap-2">
+                            <button type="button" id="applyAiAdviceBtn" class="px-3.5 py-1.5 rounded-lg bg-goldLeaf-600 hover:bg-goldLeaf-500 text-white text-xs font-bold transition">
+                                Önerileri "Öğretmen Tavsiyesi ve Evde Destek" Alanlarına Aktar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 7 Temel Ders Alanı Kartları -->
+                    <div>
+                        <h4 class="font-serifTitle text-lg font-bold text-emeraldDeep-900 mb-3">7 Temel Ders Alanı — Seviye, Konu ve Kaldığımız Yer</h4>
+                        <div class="grid grid-cols-1 gap-4">
+                            ${subjectsHtml}
+                        </div>
+                    </div>
+
+                    <!-- Öğretmen Tavsiyesi, Çalışma Metodumuz ve Evde Destek Rehberi (Veli Ekranına Yansır) -->
+                    <div class="pt-4 border-t border-parchment-300 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-serifTitle text-lg font-bold text-emeraldDeep-900">Veli Bilgilendirme & Pedagojik Rehberlik Notları</h4>
+                            <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-900/10 text-emerald-900 font-bold">Veli Portalında Görünür</span>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                            <div class="bg-white p-4 rounded-2xl border border-parchment-300">
+                                <label class="block text-xs font-bold text-emeraldDeep-900 mb-1.5">Nasıl Çalışıyoruz? (Ders Metodumuz)</label>
+                                <textarea id="editHowWeStudy" rows="4" class="w-full p-2.5 rounded-xl bg-parchment-50 border border-parchment-300 text-xs text-emeraldDeep-950 outline-none focus:border-goldLeaf-600">${student.howWeStudy}</textarea>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-parchment-300">
+                                <label class="block text-xs font-bold text-goldLeaf-700 mb-1.5">Neler Yapılabilir? (Öğretmen Tavsiyesi)</label>
+                                <textarea id="editTeacherAdvice" rows="4" class="w-full p-2.5 rounded-xl bg-parchment-50 border border-parchment-300 text-xs text-emeraldDeep-950 outline-none focus:border-goldLeaf-600">${student.teacherAdvice}</textarea>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-parchment-300">
+                                <label class="block text-xs font-bold text-emeraldDeep-900 mb-1.5">Evde Nasıl Desteklenmeli? (Veli Rehberi)</label>
+                                <textarea id="editHomeSupport" rows="4" class="w-full p-2.5 rounded-xl bg-parchment-50 border border-parchment-300 text-xs text-emeraldDeep-950 outline-none focus:border-goldLeaf-600">${student.homeSupport}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveStudentCurriculum(studentId) {
+            const student = appData.students.find(s => s.id === studentId);
+            if (!student) return;
+
+            SUBJECT_DEFINITIONS.forEach(subj => {
+                const lvl = document.getElementById(`subj-level-${subj.key}`).value;
+                const prog = Math.min(100, Math.max(0, Number(document.getElementById(`subj-prog-${subj.key}`).value) || 0));
+                const left = document.getElementById(`subj-left-${subj.key}`).value.trim();
+                const concepts = document.getElementById(`subj-concepts-${subj.key}`).value.trim();
+
+                student.subjects[subj.key] = {
+                    level: lvl,
+                    progress: prog,
+                    whereWeLeft: left,
+                    concepts: concepts
+                };
+            });
+
+            student.howWeStudy = document.getElementById('editHowWeStudy').value.trim();
+            student.teacherAdvice = document.getElementById('editTeacherAdvice').value.trim();
+            student.homeSupport = document.getElementById('editHomeSupport').value.trim();
+
+            saveAppData();
+            renderSelectedStudentDetail(student);
+            showToast(`${student.name} için tüm ders seviyeleri, kalınan yerler ve veli notları kaydedildi.`);
+        }
+
+        // =========================================================================
+        // 7. GEMINI API ENTEGRASYONU (YAPAY ZEKA PEDAGOJİK ASİSTAN)
+        // =========================================================================
+        async function generateAIPedagogicalPlan(studentId) {
+            const student = appData.students.find(s => s.id === studentId);
+            if (!student) return;
+
+            const aiBox = document.getElementById('aiAssistantBox');
+            const aiContent = document.getElementById('aiAssistantContent');
+            const aiActions = document.getElementById('aiApplyActions');
+            const btn = document.getElementById('aiGenerateBtn');
+
+            aiBox.classList.remove('hidden');
+            aiActions.classList.add('hidden');
+            aiContent.innerHTML = `<span class="ai-loading">✨ ${student.name} (${student.age} yaş) için mevcut Kur'an-ı Kerim, Tecvid, Sûre Ezberi, Değerler Eğitimi ve Siyer-i Nebî durumu analiz ediliyor...</span>`;
+            btn.disabled = true;
+
+            const subjectSummary = SUBJECT_DEFINITIONS.map(s => {
+                const item = student.subjects[s.key];
+                return `- ${s.title}: Seviye=${item.level}, İlerleme=%${item.progress}, Kalınan Yer="${item.whereWeLeft}", Kavramlar="${item.concepts}"`;
+            }).join('
+');
+
+            const systemPrompt = "Sen 4-18 yaş arası öğrencilere bire bir Kur'an-ı Kerim, Tashih-i Huruf, Elif-Bâ, Tecvid, Sûre Ezberi, Değerler Eğitimi ve Siyer-i Nebî öğreten uzman, şefkatli ve pedagojik formasyona sahip bir Kur'an öğretmenisin. Yanıtlarını Türkçe, sıcak, teşvik edici ve uygulanabilir maddeler halinde ver.";
+            
+            const userQuery = `Öğrenci Bilgileri:
+Adı: ${student.name}
+Yaşı: ${student.age}
+Genel Seviyesi: ${student.level}
+Eğitim Şekli: ${student.mode}
+
+Ders Durumu:
+${subjectSummary}
+
+Lütfen bu öğrenci için iki net bölüm halinde kısa ve öz bir değerlendirme hazırla:
+1) ÖĞRETMEN TAVSİYESİ (Neler Yapılabilir?): Yaşına uygun pedagojik çalışma yöntemi ve bir sonraki derste odaklanılacak adım.
+2) EVDE DESTEK REHBERİ (Velimiz İçin): Velinin evde çocuğunu bunaltmadan nasıl destekleyebileceğine dair somut günlük 10-15 dakikalık öneri.`;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const generatedText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (generatedText) {
+                    aiContent.textContent = generatedText;
+                    aiActions.classList.remove('hidden');
+
+                    document.getElementById('applyAiAdviceBtn').onclick = () => {
+                        const parts = generatedText.split(/2\)\s*EVDE DESTEK REHBERİ/i);
+                        const advicePart = parts[0].replace(/1\)\s*ÖĞRETMEN TAVSİYESİ.*?:/i, '').trim();
+                        const homePart = parts[1] ? parts[1].replace(/^.*?:/, '').trim() : generatedText;
+
+                        document.getElementById('editTeacherAdvice').value = advicePart;
+                        document.getElementById('editHomeSupport').value = homePart;
+                        showToast('Yapay zeka önerileri ilgili kutulara aktarıldı. Kaydet butonuna basarak veliye açabilirsiniz.');
+                    };
+                } else {
+                    throw new Error('Yanıt alınamadı');
+                }
+            } catch (err) {
+                // Çevrimdışı veya API kısıtlı durumlar için akıllı yerel pedagojik yedek öneri üretici
+                const fallbackAdvice = `${student.age} yaş grubundaki ${student.name} için ${student.subjects.yuzune.whereWeLeft} noktasından devam ederken, özellikle ${student.subjects.tecvid.concepts} kavramlarını renkli işaretleme yöntemiyle pekiştirmek motivasyonunu artıracaktır.`;
+                const fallbackHome = `Evde her gün 10-15 dakikalık düzenli tekrarlarla ${student.subjects.ezber.whereWeLeft} çalışmasını sesli dinleterek destekleyebilirsiniz. Olumlu pekiştireç ve takdir cümleleri kullanmanız çok önemlidir.`;
+                
+                aiContent.textContent = `1) ÖĞRETMEN TAVSİYESİ:
+${fallbackAdvice}
+
+2) EVDE DESTEK REHBERİ:
+${fallbackHome}`;
+                aiActions.classList.remove('hidden');
+                document.getElementById('applyAiAdviceBtn').onclick = () => {
+                    document.getElementById('editTeacherAdvice').value = fallbackAdvice;
+                    document.getElementById('editHomeSupport').value = fallbackHome;
+                    showToast('Pedagojik öneriler ilgili alanlara aktarıldı.');
+                };
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const res = await fetch(url, options);
+                    if (res.ok) return res;
+                } catch (e) {}
+                await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+            }
+            throw new Error('Bağlantı zaman aşımı');
+        }
+
+        // =========================================================================
+        // 8. DERS PROGRAMI, TAKVİM & MICROSOFT TEAMS YÖNETİMİ
+        // =========================================================================
+        function setScheduleFilter(filter) {
+            currentScheduleFilter = filter;
+            document.querySelectorAll('.sched-filter-btn').forEach(btn => {
+                btn.className = 'sched-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-parchment-200 text-emeraldDeep-900';
+            });
+            const activeBtn = document.getElementById(`schedFilter-${filter}`);
+            if (activeBtn) {
+                activeBtn.className = 'sched-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emeraldDeep-900 text-white';
+            }
+            renderScheduleView();
+        }
+
+        function renderScheduleView() {
+            const list = appData.lessons
+                .filter(l => {
+                    if (currentScheduleFilter === 'ALL') return true;
+                    if (currentScheduleFilter === 'Çevrimiçi') return l.mode === 'Çevrimiçi';
+                    return l.status === currentScheduleFilter;
+                })
+                .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+            const container = document.getElementById('scheduleListContainer');
+            if (list.length === 0) {
+                container.innerHTML = `<div class="col-span-full bg-parchment-50 p-8 rounded-2xl text-center text-sm text-emeraldDeep-700 gold-border-card">Bu filtreye uygun planlanmış ders kaydı bulunamadı.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(lesson => {
+                const st = appData.students.find(s => s.id === lesson.studentId);
+                if (!st) return '';
+                const teamsLink = lesson.teamsUrl || st.teamsUrl;
+                const statusBadge = lesson.status === 'Tamamlandı' ? 'bg-emerald-100 text-emerald-900 border-emerald-300' :
+                                    lesson.status === 'Ertelendi' ? 'bg-red-100 text-red-900 border-red-300' :
+                                    'bg-amber-100 text-amber-900 border-amber-300';
+
+                return `
+                    <div class="bg-parchment-50 rounded-2xl p-5 gold-border-card flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="text-xs font-bold text-goldLeaf-700">📅 ${formatTurkishDate(lesson.date)} • ⏰ ${lesson.time}</span>
+                                    <h4 class="font-serifTitle text-lg font-bold text-emeraldDeep-900 mt-1">${st.name} <span class="font-sansBody text-xs font-normal text-emeraldDeep-700">(${st.age} Yaş • Veli: ${st.parentName})</span></h4>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${statusBadge}">${lesson.status}</span>
+                            </div>
+
+                            <div class="mt-3 p-3 rounded-xl bg-white border border-parchment-300 text-xs text-emeraldDeep-900">
+                                <span class="font-bold text-emeraldDeep-700 block mb-0.5">Ders İçeriği & Konular:</span>
+                                ${lesson.topic}
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-parchment-300">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${lesson.mode === 'Çevrimiçi' ? 'bg-indigo-100 text-indigo-900' : 'bg-parchment-200 text-emeraldDeep-900'}">
+                                    ${lesson.mode}
+                                </span>
+                                ${lesson.mode === 'Çevrimiçi' && teamsLink ? `
+                                    <a href="${teamsLink}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#4B53BC] hover:bg-[#3d449e] text-white text-xs font-bold transition flex items-center gap-1.5">
+                                        <span>Microsoft Teams Bağlantısı</span>
+                                    </a>
+                                ` : ''}
+                            </div>
+
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openLessonModal('${lesson.id}')" class="px-2.5 py-1.5 rounded-lg bg-parchment-200 hover:bg-parchment-300 text-emeraldDeep-900 text-xs font-bold">Düzenle</button>
+                                <button onclick="deleteLesson('${lesson.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-800 text-xs font-bold">Sil</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openLessonModal(lessonId = null) {
+            const select = document.getElementById('lsStudentId');
+            select.innerHTML = appData.students.map(s => `<option value="${s.id}">${s.name} (${s.age} Yaş - ${s.mode})</option>`).join('');
+
+            if (lessonId) {
+                const lesson = appData.lessons.find(l => l.id === lessonId);
+                document.getElementById('lessonModalTitle').textContent = 'Ders Planını Güncelle';
+                document.getElementById('editLessonId').value = lesson.id;
+                select.value = lesson.studentId;
+                document.getElementById('lsDate').value = lesson.date;
+                document.getElementById('lsTime').value = lesson.time;
+                document.getElementById('lsMode').value = lesson.mode;
+                document.getElementById('lsStatus').value = lesson.status;
+                document.getElementById('lsTopic').value = lesson.topic;
+                document.getElementById('lsTeamsUrl').value = lesson.teamsUrl || '';
+            } else {
+                document.getElementById('lessonModalTitle').textContent = 'Yeni Bire Bir Ders Planla';
+                document.getElementById('editLessonId').value = '';
+                document.getElementById('lsDate').value = new Date().toISOString().split('T')[0];
+                document.getElementById('lsTime').value = '17:00';
+                document.getElementById('lsMode').value = 'Çevrimiçi';
+                document.getElementById('lsStatus').value = 'Planlandı';
+                document.getElementById('lsTopic').value = '';
+                document.getElementById('lsTeamsUrl').value = '';
+            }
+            openModal('lessonModal');
+        }
+
+        document.getElementById('lessonForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const id = document.getElementById('editLessonId').value;
+            const lessonObj = {
+                id: id || 'ls-' + Date.now(),
+                studentId: document.getElementById('lsStudentId').value,
+                date: document.getElementById('lsDate').value,
+                time: document.getElementById('lsTime').value,
+                mode: document.getElementById('lsMode').value,
+                status: document.getElementById('lsStatus').value,
+                topic: document.getElementById('lsTopic').value.trim(),
+                teamsUrl: document.getElementById('lsTeamsUrl').value.trim()
+            };
+
+            if (id) {
+                const idx = appData.lessons.findIndex(l => l.id === id);
+                if (idx !== -1) appData.lessons[idx] = lessonObj;
+                showToast('Ders takvimi güncellendi.');
+            } else {
+                appData.lessons.push(lessonObj);
+                showToast('Yeni ders takvime eklendi.');
+            }
+
+            saveAppData();
+            closeModal('lessonModal');
+            renderScheduleView();
+            renderDashboard();
+        });
+
+        function deleteLesson(lessonId) {
+            appData.lessons = appData.lessons.filter(l => l.id !== lessonId);
+            saveAppData();
+            renderScheduleView();
+            renderDashboard();
+            showToast('Ders kaydı takvimden kaldırıldı.');
+        }
+
+        // =========================================================================
+        // 9. ÖĞRENCİ & VELİ REHBERİ (AYRI SAYFA + ERİŞİM KONTROL YÖNETİMİ)
+        // =========================================================================
+        function renderDirectoryView() {
+            const query = (document.getElementById('directorySearchInput').value || '').toLowerCase();
+            const filtered = appData.students.filter(s =>
+                s.name.toLowerCase().includes(query) ||
+                s.parentName.toLowerCase().includes(query) ||
+                s.parentPhone.includes(query)
+            );
+
+            const container = document.getElementById('directoryCardsContainer');
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full bg-parchment-50 p-8 rounded-2xl text-center text-sm text-emeraldDeep-700 gold-border-card">Arama kriterine uygun öğrenci veya veli kaydı bulunamadı.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(st => `
+                <div class="bg-parchment-50 rounded-2xl p-5 gold-border-card space-y-4">
+                    <div class="flex items-start justify-between gap-3 border-b border-parchment-300 pb-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-serifTitle text-lg font-bold text-emeraldDeep-900">${st.name}</h3>
+                                <span class="px-2.5 py-0.5 rounded-full bg-parchment-200 text-emeraldDeep-900 text-xs font-bold">${st.age} Yaş</span>
+                            </div>
+                            <p class="text-xs text-emeraldDeep-700 mt-0.5">${getAgeCategory(st.age).label} • ${st.level} Seviye • ${st.mode}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="openStudentModal('${st.id}')" class="px-3 py-1.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-emeraldDeep-900 text-xs font-bold">Düzenle</button>
+                            <button onclick="deleteStudent('${st.id}')" class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-800 text-xs font-bold">Sil</button>
+                        </div>
+                    </div>
+
+                    <!-- Veli İletişim Bilgileri -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-white border border-parchment-300">
+                            <span class="text-emeraldDeep-700 block">Veli Adı Soyadı</span>
+                            <strong class="text-sm text-emeraldDeep-950">${st.parentName}</strong>
+                        </div>
+                        <div class="p-3 rounded-xl bg-white border border-parchment-300">
+                            <span class="text-emeraldDeep-700 block">Veli İletişim (Telefon / E-posta)</span>
+                            <strong class="text-sm text-emeraldDeep-950 block">${st.parentPhone}</strong>
+                            <span class="text-[11px] text-emeraldDeep-700">${st.parentEmail || 'E-posta girilmedi'}</span>
+                        </div>
+                    </div>
+
+                    <!-- Veli Erişim Kontrol Kutusu -->
+                    <div class="p-3.5 rounded-xl bg-parchment-200/80 border border-goldLeaf-600/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-goldLeaf-700 block">Veli Özel Giriş Anahtarı</span>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <code class="px-2.5 py-1 rounded-lg bg-white border border-parchment-400 font-mono text-xs font-bold text-emeraldDeep-950">${st.accessCode}</code>
+                                <button type="button" onclick="copyAccessCode('${st.accessCode}')" class="text-xs font-bold text-emeraldDeep-800 hover:text-goldLeaf-700 underline">Kopyala</button>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="toggleParentAccess('${st.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${st.accessActive ? 'bg-emerald-800 text-white' : 'bg-red-800 text-white'}">
+                            <span>${st.accessActive ? '✓ Erişim Açık (Aktif)' : '✕ Erişim Kapalı (Pasif)'}</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleParentAccess(studentId) {
+            const st = appData.students.find(s => s.id === studentId);
+            if (!st) return;
+            st.accessActive = !st.accessActive;
+            saveAppData();
+            renderDirectoryView();
+            renderDashboard();
+            showToast(`${st.parentName} için sistem erişimi ${st.accessActive ? 'AKTİF' : 'PASİF'} hale getirildi.`);
+        }
+
+        function copyAccessCode(code) {
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Veli giriş kodu (${code}) panoya kopyalandı.`);
+        }
+
+        function openStudentModal(studentId = null) {
+            if (studentId) {
+                const st = appData.students.find(s => s.id === studentId);
+                document.getElementById('studentModalTitle').textContent = 'Öğrenci & Veli Bilgilerini Düzenle';
+                document.getElementById('editStudentId').value = st.id;
+                document.getElementById('stName').value = st.name;
+                document.getElementById('stAge').value = st.age;
+                document.getElementById('stLevel').value = st.level;
+                document.getElementById('stMode').value = st.mode;
+                document.getElementById('stParentName').value = st.parentName;
+                document.getElementById('stParentPhone').value = st.parentPhone;
+                document.getElementById('stParentEmail').value = st.parentEmail || '';
+                document.getElementById('stAccessCode').value = st.accessCode;
+                document.getElementById('stAccessActive').checked = st.accessActive;
+                document.getElementById('stTeamsUrl').value = st.teamsUrl || '';
+            } else {
+                document.getElementById('studentModalTitle').textContent = 'Yeni Öğrenci & Veli Kaydı';
+                document.getElementById('editStudentId').value = '';
+                document.getElementById('studentForm').reset();
+                document.getElementById('stAccessActive').checked = true;
+                document.getElementById('stAccessCode').value = 'VELI-' + Math.floor(1000 + Math.random() * 9000);
+            }
+            openModal('studentModal');
+        }
+
+        document.getElementById('studentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const id = document.getElementById('editStudentId').value;
+            const existing = id ? appData.students.find(s => s.id === id) : null;
+
+            const defaultSubjects = {};
+            SUBJECT_DEFINITIONS.forEach(s => {
+                defaultSubjects[s.key] = existing?.subjects?.[s.key] || {
+                    level: 'Başlangıç',
+                    progress: 10,
+                    whereWeLeft: 'İlk değerlendirme dersi tamamlandı.',
+                    concepts: 'Temel kavramlar'
+                };
+            });
+
+            const studentObj = {
+                id: id || 'st-' + Date.now(),
+                name: document.getElementById('stName').value.trim(),
+                age: Number(document.getElementById('stAge').value),
+                level: document.getElementById('stLevel').value,
+                mode: document.getElementById('stMode').value,
+                parentName: document.getElementById('stParentName').value.trim(),
+                parentPhone: document.getElementById('stParentPhone').value.trim(),
+                parentEmail: document.getElementById('stParentEmail').value.trim(),
+                accessCode: document.getElementById('stAccessCode').value.trim().toUpperCase(),
+                accessActive: document.getElementById('stAccessActive').checked,
+                teamsUrl: document.getElementById('stTeamsUrl').value.trim(),
+                subjects: defaultSubjects,
+                howWeStudy: existing?.howWeStudy || 'Öğrencimizin yaşına ve seviyesine uygun bire bir etkileşimli ders metodu uygulanmaktadır.',
+                teacherAdvice: existing?.teacherAdvice || 'Düzenli katılım ve kısa günlük tekrarlarla hızlı ilerleme kaydedilecektir.',
+                homeSupport: existing?.homeSupport || 'Evde her gün 10 dakika sesli okuma ve ezber tekrarı yapılmasını öneririz.'
+            };
+
+            if (existing) {
+                const idx = appData.students.findIndex(s => s.id === id);
+                appData.students[idx] = studentObj;
+                showToast('Öğrenci ve veli bilgileri güncellendi.');
+            } else {
+                appData.students.push(studentObj);
+                selectedStudentIdForCurriculum = studentObj.id;
+                showToast(`${studentObj.name} sisteme eklendi. Veli giriş kodu: ${studentObj.accessCode}`);
+            }
+
+            saveAppData();
+            closeModal('studentModal');
+            renderDashboard();
+            renderDirectoryView();
+            renderCurriculumView();
+        });
+
+        function deleteStudent(studentId) {
+            if (appData.students.length <= 1) {
+                showToast('Sistemde en az bir öğrenci kaydı bulunmalıdır.', 'warning');
+                return;
+            }
+            appData.students = appData.students.filter(s => s.id !== studentId);
+            appData.lessons = appData.lessons.filter(l => l.studentId !== studentId);
+            saveAppData();
+            renderDirectoryView();
+            renderDashboard();
+            showToast('Öğrenci ve ilişkili kayıtlar sistemden silindi.');
+        }
+
+        document.getElementById('teacherPassForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newPass = document.getElementById('newTeacherPassInput').value.trim();
+            if (newPass.length < 4) return;
+            appData.teacherPassword = newPass;
+            saveAppData();
+            closeModal('teacherPassModal');
+            showToast('Öğretmen giriş şifreniz başarıyla güncellendi.');
+        });
+
+        function openTeacherPassModal() {
+            document.getElementById('newTeacherPassInput').value = appData.teacherPassword;
+            openModal('teacherPassModal');
+        }
+
+        // =========================================================================
+        // 10. VELİ PORTALI (SALT OKUNUR ÖĞRENCİ GELİŞİM VE TAKVİM EKRANI)
+        // =========================================================================
+        function renderParentPortal(student) {
+            const container = document.getElementById('parentPortalView');
+            if (!student) {
+                container.innerHTML = `<div class="bg-parchment-50 p-8 rounded-2xl text-center gold-border-card">Öğrenci kaydı bulunamadı.</div>`;
+                return;
+            }
+
+            const studentLessons = appData.lessons
+                .filter(l => l.studentId === student.id)
+                .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+            const nextLesson = studentLessons.find(l => l.status === 'Planlandı');
+            const activeTeamsLink = (nextLesson && nextLesson.teamsUrl) ? nextLesson.teamsUrl : student.teamsUrl;
+
+            const subjectsCardsHtml = SUBJECT_DEFINITIONS.map(subj => {
+                const info = student.subjects[subj.key] || { level: 'Başlangıç', progress: 0, whereWeLeft: '-', concepts: '-' };
+                return `
+                    <div class="bg-white rounded-2xl p-5 border border-parchment-300 shadow-sm flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h4 class="font-serifTitle text-base font-bold text-emeraldDeep-900">${subj.title}</h4>
+                                <span class="px-2.5 py-0.5 rounded-full bg-goldLeaf-500/15 text-goldLeaf-700 text-xs font-bold">${info.level}</span>
+                            </div>
+                            <p class="text-[11px] text-emeraldDeep-700 mb-3">${subj.desc}</p>
+
+                            <!-- İlerleme Çubuğu -->
+                            <div class="flex items-center justify-between text-[11px] font-bold text-emeraldDeep-800 mb-1">
+                                <span>Müfredat İlerlemesi</span>
+                                <span>%${info.progress}</span>
+                            </div>
+                            <div class="w-full h-2 bg-parchment-200 rounded-full overflow-hidden mb-3">
+                                <div class="h-full bg-gradient-to-r from-emeraldDeep-800 to-goldLeaf-600 rounded-full" style="width: ${info.progress}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 pt-2 border-t border-parchment-200 text-xs">
+                            <div class="p-2.5 rounded-xl bg-parchment-100">
+                                <span class="font-bold text-goldLeaf-700 block text-[11px] uppercase">Nerede Kaldık?</span>
+                                <p class="text-emeraldDeep-950 mt-0.5">${info.whereWeLeft}</p>
+                            </div>
+                            <div class="px-1">
+                                <span class="font-bold text-emeraldDeep-700">İşlenen Konu & Kavramlar: </span>
+                                <span class="text-emeraldDeep-900">${info.concepts}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <!-- Veli Hoş Geldiniz & Öğrenci Özet Kartı -->
+                <div class="bg-parchment-50 rounded-2xl p-6 sm:p-8 gold-border-card flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2">
+                        <span class="inline-block px-3 py-1 rounded-full bg-emeraldDeep-900 text-goldLeaf-400 text-xs font-bold tracking-wider uppercase">
+                            Veli Özel Takip Ekranı
+                        </span>
+                        <h2 class="font-serifTitle text-2xl sm:text-3xl font-bold text-emeraldDeep-900">
+                            Sayın ${student.parentName}, Hoş Geldiniz
+                        </h2>
+                        <p class="text-sm text-emeraldDeep-700">
+                            Öğrencimiz <strong>${student.name}</strong> (${student.age} Yaş • ${getAgeCategory(student.age).label}) için güncel Kur'an-ı Kerim ve değerler eğitimi gelişim raporu aşağıdadır.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="px-3 py-1 rounded-xl bg-parchment-200 text-emeraldDeep-900 text-xs font-bold">Genel Seviye: ${student.level}</span>
+                            <span class="px-3 py-1 rounded-xl bg-parchment-200 text-emeraldDeep-900 text-xs font-bold">Eğitim Şekli: ${student.mode}</span>
+                        </div>
+                    </div>
+
+                    <!-- Yaklaşan Ders & Microsoft Teams Katılım Kutusu -->
+                    <div class="bg-white rounded-2xl p-5 border border-goldLeaf-600/35 shadow-sm lg:max-w-sm w-full space-y-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-goldLeaf-700 block">Sıradaki Bire Bir Dersimiz</span>
+                        ${nextLesson ? `
+                            <div>
+                                <p class="font-bold text-sm text-emeraldDeep-950">📅 ${formatTurkishDate(nextLesson.date)}</p>
+                                <p class="text-sm font-bold text-emeraldDeep-800 mt-0.5">⏰ Saat: ${nextLesson.time} (${nextLesson.mode})</p>
+                                <p class="text-xs text-emeraldDeep-700 mt-1">Konu: ${nextLesson.topic}</p>
+                            </div>
+                        ` : `
+                            <p class="text-xs text-emeraldDeep-700">Yaklaşan yeni ders saati öğretmeniniz tarafından planlandığında burada görünecektir.</p>
+                        `}
+
+                        ${activeTeamsLink ? `
+                            <a href="${activeTeamsLink}" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#4B53BC] hover:bg-[#3b429c] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow transition">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14h-2V9H9V7h8v2h-3v8z"/></svg>
+                                <span>Microsoft Teams Dersine Katıl</span>
+                            </a>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <!-- Nasıl Çalışıyoruz, Öğretmen Tavsiyesi & Evde Nasıl Desteklenmeli? -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <div class="bg-parchment-50 rounded-2xl p-6 gold-border-card">
+                        <div class="flex items-center gap-2 text-emeraldDeep-900 font-serifTitle font-bold text-lg mb-2">
+                            <span>📖 Nasıl Çalışıyoruz?</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-emeraldDeep-800 leading-relaxed">${student.howWeStudy}</p>
+                    </div>
+                    <div class="bg-parchment-50 rounded-2xl p-6 gold-border-card">
+                        <div class="flex items-center gap-2 text-goldLeaf-700 font-serifTitle font-bold text-lg mb-2">
+                            <span>🌟 Öğretmen Değerlendirmesi</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-emeraldDeep-800 leading-relaxed">${student.teacherAdvice}</p>
+                    </div>
+                    <div class="bg-emeraldDeep-900 text-parchment-50 rounded-2xl p-6 border border-goldLeaf-500/40 shadow-lg">
+                        <div class="flex items-center gap-2 text-goldLeaf-400 font-serifTitle font-bold text-lg mb-2">
+                            <span>🏡 Evde Nasıl Desteklenmeli?</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-parchment-100 leading-relaxed">${student.homeSupport}</p>
+                    </div>
+                </div>
+
+                <!-- 7 Ders Alanında Detaylı Seviye ve Kalınan Yer -->
+                <div>
+                    <h3 class="font-serifTitle text-xl font-bold text-emeraldDeep-900 mb-4">Ders Alanlarına Göre Seviye ve İlerleme Durumu</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${subjectsCardsHtml}
+                    </div>
+                </div>
+
+                <!-- Öğrencinin Ders Takvimi Geçmişi ve Gelecek Planı -->
+                <div class="bg-parchment-50 rounded-2xl p-6 gold-border-card">
+                    <h3 class="font-serifTitle text-lg font-bold text-emeraldDeep-900 mb-4">Ders Takvimi ve Planlanan Oturumlar</h3>
+                    <div class="space-y-2.5">
+                        ${studentLessons.length > 0 ? studentLessons.map(l => `
+                            <div class="p-3.5 rounded-xl bg-white border border-parchment-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                                <div>
+                                    <span class="font-bold text-emeraldDeep-950">${formatTurkishDate(l.date)} • ${l.time}</span>
+                                    <span class="text-emeraldDeep-700 block sm:inline sm:ml-2">— ${l.topic}</span>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg font-bold self-start sm:self-auto ${l.status === 'Tamamlandı' ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">
+                                    ${l.status} (${l.mode})
+                                </span>
+                            </div>
+                        `).join('') : '<p class="text-xs text-emeraldDeep-700">Henüz kayıtlı ders oturumu bulunmamaktadır.</p>'}
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
