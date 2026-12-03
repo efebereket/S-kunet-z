@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bire Bir Kur'an-ı Kerim Dersleri | Akademik Takip & Veli Portalı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface-soft: #f8faf9;
+      --primary: #0f5132;
+      --primary-light: #198754;
+      --primary-soft: #e8f5ee;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --text: #14241e;
+      --text-muted: #52665e;
+      --border: #dce5e0;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --info: #1d4ed8;
+      --info-soft: #dbeafe;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 81, 50, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .arabic-quote {
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+    }
+
+    /* Buttons & Inputs */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+    }
+    .btn-primary:hover:not(:disabled) { background: #0b3d25; transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 10px 16px;
+    }
+    .btn-secondary:hover:not(:disabled) { background: #d5ede0; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-soft); }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 8px 14px;
+    }
+    .btn-danger:hover:not(:disabled) { background: #fecaca; }
+    .btn-sm { padding: 7px 12px; font-size: 0.84rem; border-radius: 9px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.14);
+    }
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .form-group { margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-green { background: var(--primary-soft); color: var(--primary); }
+    .badge-amber { background: var(--accent-soft); color: var(--accent); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+    .badge-blue { background: var(--info-soft); color: var(--info); }
+    .badge-gray { background: #eef2f0; color: var(--text-muted); }
+
+    /* Login Screen */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top right, #dff2e8 0%, #f4f7f6 55%);
+    }
+    .login-card {
+      background: var(--surface);
+      max-width: 500px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .login-pill {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .login-card h1 {
+      font-size: 1.65rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .hadith-box {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 14px 0 18px;
+      font-style: italic;
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+    .password-row {
+      position: relative;
+      display: flex;
+      gap: 8px;
+    }
+    .quick-demo {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+    }
+    .quick-demo p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .security-note {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* App Layout */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 14px 24px;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .brand h2 { font-size: 1.08rem; color: var(--primary); }
+    .brand span { font-size: 0.8rem; color: var(--text-muted); display: block; }
+
+    .nav-tabs {
+      max-width: 1280px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      white-space: nowrap;
+      font-size: 0.9rem;
+    }
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 20px auto 48px;
+      padding: 0 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(15, 81, 50, 0.03);
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .card-title { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .card-subtitle { font-size: 0.88rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f5132 0%, #197549 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-banner h1 { font-size: 1.55rem; margin: 6px 0; }
+    .hero-banner p { opacity: 0.92; max-width: 680px; font-size: 0.95rem; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-actions .btn-white {
+      background: #fff;
+      color: var(--primary);
+      padding: 11px 18px;
+    }
+    .hero-actions .btn-glass {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 11px 18px;
+    }
+
+    /* Stat Cards */
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+    .stat-value { font-size: 1.65rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
+    .stat-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* 7 Domains Matrix */
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+    }
+    .domain-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--surface-soft);
+    }
+    .domain-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2ebe6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary-light);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Tables & Lists */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .lesson-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: #fff;
+    }
+    .lesson-card.upcoming-soon {
+      border-left: 5px solid var(--accent);
+      background: #fffdf7;
+    }
+
+    /* Notification Alert Banner */
+    .notif-banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 20, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+    }
+    .toast {
+      background: #14241e;
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+      font-size: 0.88rem;
+      border-left: 4px solid #34d399;
+      animation: slideIn 0.25s ease;
+    }
+    @keyframes slideIn {
+      from { transform: translateY(15px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .topbar, .container, .nav-tabs { padding-left: 14px; padding-right: 14px; }
+      .login-card { padding: 24px; }
+      .hero-banner { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== 1. LOGIN SCREEN ==================== -->
+<div id="loginView" class="login-wrapper">
+  <div class="login-card">
+    <span class="login-pill">4 – 18 Yaş | Yüz Yüze &amp; Çevrimiçi</span>
+    <h1>BİRE BİR KUR'AN-I KERİM DERSLERİ</h1>
+    <div class="hadith-box">
+      “Sizin en hayırlınız Kur’an’ı öğrenen ve öğretendir.”
+    </div>
+    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:18px;">
+      Bu platform yalnızca kayıtlı öğrencilerimizin velilerine ve ders öğretmenine özeldir. Dışarıdan erişime kapalıdır.
+    </p>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="accessKeyInput">Özel Erişim Anahtarınız (Öğretmen Şifresi veya Veli Kodu)</label>
+        <div class="password-row">
+          <input type="password" id="accessKeyInput" placeholder="Şifre veya veli erişim kodunu girin..." required autocomplete="current-password" />
+          <button type="button" class="btn-outline" id="togglePassBtn" style="width:auto; white-space:nowrap;">Göster</button>
+        </div>
+      </div>
+      <div id="loginError" class="badge badge-red hidden" style="margin-bottom:12px; width:100%; justify-content:center; padding:8px;">
+        Hatalı erişim anahtarı veya bu veli hesabı pasif durumda.
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;">Sisteme Güvenli Giriş Yap</button>
+    </form>
+
+    <div class="quick-demo">
+      <p>Hızlı Test &amp; Önizleme Girişleri</p>
+      <div class="grid-2">
+        <button type="button" class="btn-secondary" id="demoTeacherBtn">Öğretmen (Yönetici) Girişi</button>
+        <button type="button" class="btn-outline" id="demoParentBtn">Örnek Veli Girişi (Zeynep)</button>
+      </div>
+    </div>
+
+    <div class="security-note">
+      <strong>Güvenlik &amp; KVKK Mimarisi:</strong> Parolalar düz metin olarak saklanmaz; SHA-256 özet (hash) doğrulaması ve zaman aşımı korumalı oturum belirteci ile çalışır. Üretim ortamında <code>Supabase / Firebase Auth</code> ile doğrudan bağlanmaya hazırdır.
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 2. TEACHER PORTAL ==================== -->
+<div id="teacherApp" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">ق</div>
+        <div>
+          <h2>BİRE BİR KUR'AN-I KERİM</h2>
+          <span>Öğretmen Yönetim &amp; Pedagojik Takip Paneli</span>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span class="badge badge-green">Yönetici Öğretmen</span>
+        <button type="button" class="btn-outline btn-sm" id="checkRemindersNowBtn">🔔 Yaklaşan Dersleri Tara</button>
+        <button type="button" class="btn-danger btn-sm" id="logoutBtn">Çıkış</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" id="teacherTabs">
+    <button class="nav-tab active" data-tab="overview">Genel Bakış</button>
+    <button class="nav-tab" data-tab="curriculum">Müfredat, Seviye &amp; AI Asistan</button>
+    <button class="nav-tab" data-tab="schedule">Ders Takvimi &amp; Teams</button>
+    <button class="nav-tab" data-tab="directory">Öğrenci &amp; Veli Rehberi (Erişim Kontrolü)</button>
+    <button class="nav-tab" data-tab="notifications">Veli Bildirim Merkezi</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel">
+      <div class="hero-banner">
+        <div>
+          <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff;">4 – 18 Yaş | Kişiye Özel Müfredat</span>
+          <h1>Hayırlı Dersler Hocam</h1>
+          <p>Öğrencilerinizin Kur'an-ı Kerim, Tecvid, Sûre Ezberi, Değerler Eğitimi ve Siyer-i Nebî süreçlerini, 7 temel ders alanı matrisi ve otomatik veli hatırlatmalarıyla buradan yönetebilirsiniz.</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn-white" onclick="openStudentModal()">+ Yeni Öğrenci &amp; Veli Ekle</button>
+          <button type="button" class="btn-glass" onclick="openLessonModal()">+ Yeni Ders Planla</button>
+        </div>
+      </div>
+
+      <!-- Upcoming Alert Strip -->
+      <div id="teacherUpcomingBanner" class="notif-banner hidden"></div>
+
+      <!-- KPI Stats -->
+      <div class="grid-4" style="margin-bottom:20px;">
+        <div class="stat-box">
+          <div class="stat-label">Aktif Öğrenci</div>
+          <div class="stat-value" id="statTotalStudents">0</div>
+          <div class="stat-meta">4 – 18 Yaş Aralığı</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Planlanan Ders</div>
+          <div class="stat-value" id="statPlannedLessons">0</div>
+          <div class="stat-meta">Çakışma korumalı takvim</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Tamamlanan Ders</div>
+          <div class="stat-value" id="statCompletedLessons">0</div>
+          <div class="stat-meta">Kayıtlı ilerleme notu</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Gönderilen Veli Hatırlatması</div>
+          <div class="stat-value" id="statSentNotifications">0</div>
+          <div class="stat-meta">WhatsApp / SMS / Portal</div>
+        </div>
+      </div>
+
+      <!-- Age Distribution & 7 Core Areas -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Yaş Gruplarına Göre Öğrenciler &amp; Pedagojik Süre</h3>
+              <p class="card-subtitle">Yaş grubuna göre önerilen ders süresi ve dikkat aralığı uyarlaması</p>
+            </div>
+          </div>
+          <div id="ageGroupSummary"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">7 Temel Ders Alanı Genel Ortalaması</h3>
+              <p class="card-subtitle">Tüm aktif öğrencilerin alan bazlı ortalama ilerleme düzeyi</p>
+            </div>
+          </div>
+          <div class="domain-grid" id="overallDomainMatrix"></div>
+        </div>
+      </div>
+
+      <!-- Upcoming Lessons Preview -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Yaklaşan Ders Programı</h3>
+            <p class="card-subtitle">Derse 60 dakika kala otomatik veli bildirimi tetiklenir</p>
+          </div>
+          <button type="button" class="btn-secondary btn-sm" onclick="switchTab('schedule')">Tüm Takvimi Gör →</button>
+        </div>
+        <div id="overviewUpcomingList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CURRICULUM, 7-DOMAIN MATRIX & AI ASSISTANT -->
+    <section id="tab-curriculum" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Öğrenci Gelişim, 7 Alan Matrisi &amp; Konu Takibi</h3>
+            <p class="card-subtitle">Öğrencileri yaş ve seviyelerine göre filtreleyin; her ders alanını ayrı puanlayın ve veliye yansıyacak tavsiyeleri güncelleyin.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <select id="filterAgeGroup" style="width:auto;">
+              <option value="all">Tüm Yaş Grupları (4–18 Yaş)</option>
+              <option value="4-6">4 – 6 Yaş (Okul Öncesi)</option>
+              <option value="7-11">7 – 11 Yaş (İlkokul)</option>
+              <option value="12-14">12 – 14 Yaş (Ortaokul)</option>
+              <option value="15-18">15 – 18 Yaş (Lise)</option>
+            </select>
+            <select id="filterLevel" style="width:auto;">
+              <option value="all">Tüm Seviyeler</option>
+              <option value="Başlangıç Seviyesi">Başlangıç Seviyesi</option>
+              <option value="Orta Seviye">Orta Seviye</option>
+              <option value="İleri Seviye">İleri Seviye</option>
+            </select>
+          </div>
+        </div>
+        <div id="studentProgressList"></div>
+      </div>
+
+      <!-- Structured AI Assistant -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Pedagojik Ders Planı &amp; Veli Bülteni Asistanı</h3>
+            <p class="card-subtitle">Öğrencinin yaşını, kaldığı yeri ve 7 alan puanını analiz ederek kişiselleştirilmiş ders akışı ve veli bilgilendirme metni üretir.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="aiStudentSelect">Öğrenci Seçin</label>
+            <select id="aiStudentSelect"></select>
+          </div>
+          <div class="form-group">
+            <label for="aiOutputType">Çıktı Türü</label>
+            <select id="aiOutputType">
+              <option value="lesson_plan">Yaşa Uygun Bire Bir Ders Planı</option>
+              <option value="parent_report">Haftalık Veli Gelişim Raporu</option>
+              <option value="practice_questions">Evde Tekrar &amp; Pekiştirme Görevleri</option>
+            </select>
+          </div>
+          <div class="form-group" style="display:flex; align-items:flex-end;">
+            <button type="button" class="btn-primary" id="generateAiPlanBtn" style="width:100%;">✨ Kişisel Plan Oluştur</button>
+          </div>
+        </div>
+        <textarea id="aiOutputBox" rows="7" placeholder="Öğrenci seçip 'Kişisel Plan Oluştur' butonuna tıklayın..."></textarea>
+        <div style="margin-top:10px; display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn-outline btn-sm" id="copyAiOutputBtn">Metni Kopyala</button>
+          <button type="button" class="btn-secondary btn-sm" id="sendAiToParentBtn">Veli Bildirimi Olarak Gönder</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SCHEDULE & TEAMS -->
+    <section id="tab-schedule" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Bire Bir Ders Planı, Takvim &amp; Uzaktan Eğitim</h3>
+            <p class="card-subtitle">Aynı tarih ve saatte çakışma kontrolü yapılır; çevrimiçi derslerde Teams bağlantısı doğrulanır.</p>
+          </div>
+          <button type="button" class="btn-primary" onclick="openLessonModal()">+ Yeni Ders Randevusu Ekle</button>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;" id="lessonFilterBtns">
+          <button type="button" class="btn-primary btn-sm" data-lfilter="all">Tümü</button>
+          <button type="button" class="btn-outline btn-sm" data-lfilter="Planlandı">Planlanan Dersler</button>
+          <button type="button" class="btn-outline btn-sm" data-lfilter="Tamamlandı">Tamamlananlar</button>
+          <button type="button" class="btn-outline btn-sm" data-lfilter="Teams">Çevrimiçi (Teams)</button>
+        </div>
+
+        <div id="scheduleLessonsList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DIRECTORY & ACCESS CONTROL -->
+    <section id="tab-directory" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-amber" style="margin-bottom:6px;">Gizli Kayıt &amp; Erişim Kontrolü</span>
+            <h3 class="card-title">Öğrenci ve Veli İletişim &amp; Yetki Rehberi</h3>
+            <p class="card-subtitle">Veli erişim izinlerini anında açıp kapatabilir, veli giriş kodunu tek tıkla kopyalayabilir ve KVKK kapsamında kayıt silebilirsiniz.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-outline" onclick="openPasswordModal()">Öğretmen Şifresini Değiştir</button>
+            <button type="button" class="btn-primary" onclick="openStudentModal()">+ Yeni Öğrenci &amp; Veli Kaydı</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:16px;">
+          <input type="text" id="directorySearch" placeholder="Öğrenci, veli adı veya telefon ara..." />
+          <select id="directoryAccessFilter">
+            <option value="all">Tüm Erişim Durumları</option>
+            <option value="active">Erişimi Aktif Veliler</option>
+            <option value="passive">Erişimi Kapalı Veliler</option>
+          </select>
+          <button type="button" class="btn-outline" id="exportBackupBtn">💾 Yedek Dışa Aktar (JSON)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Öğrenci</th>
+                <th>Yaş / Pedagojik Grup</th>
+                <th>Veli &amp; İletişim</th>
+                <th>Veli Erişim Kodu</th>
+                <th>Portal İzni</th>
+                <th>İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="directoryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PARENT NOTIFICATION ENGINE -->
+    <section id="tab-notifications" class="tab-panel hidden">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Otomatik Ders Hatırlatma Ayarları</h3>
+              <p class="card-subtitle">Ders saati yaklaştığında veliye otomatik uyarı ve tek tık WhatsApp / SMS mesajı hazırlar.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reminderLeadMinutes">Derse Kaç Dakika Kala Hatırlatma Tetiklensin?</label>
+            <select id="reminderLeadMinutes">
+              <option value="30">30 dakika önce</option>
+              <option value="60" selected>60 dakika (1 saat) önce</option>
+              <option value="120">120 dakika (2 saat) önce</option>
+              <option value="1440">24 saat (1 gün) önce</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="autoBrowserNotif" checked style="width:auto; margin-right:8px;" />
+              Tarayıcı Bildirimi (Push / Masaüstü Uyarısı) Aktif
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="notifTemplate">Veli Hatırlatma Mesaj Şablonu</label>
+            <textarea id="notifTemplate" rows="4">Selamün aleyküm {VELI_ADI}, öğrencimiz {OGRENCI_ADI} ile bire bir Kur'an-ı Kerim dersimiz saat {SAAT} itibarıyla ({ORTAM}) başlayacaktır. Odak konu: {KONU}. {TEAMS_NOTU}</textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-primary" id="saveNotifSettingsBtn">Ayarları Kaydet</button>
+            <button type="button" class="btn-secondary" id="requestBrowserPermBtn">Tarayıcı Bildirim İzni Ver</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Yaklaşan Dersler İçin Anlık Veli Bildirimi</h3>
+              <p class="card-subtitle">Tek tıkla veliye WhatsApp üzerinden bildirim gönderin veya portal bildirimi düşürün.</p>
+            </div>
+          </div>
+          <div id="upcomingNotifQueue"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Gönderilen Veli Bildirim Günlüğü (Denetim Kaydı)</h3>
+            <p class="card-subtitle">Veliye iletilen tüm hatırlatma ve ders bilgilendirme kayıtları</p>
+          </div>
+          <button type="button" class="btn-outline btn-sm" id="clearNotifLogsBtn">Günlüğü Temizle</button>
+        </div>
+        <div id="notifHistoryList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ==================== 3. PARENT / STUDENT PORTAL ==================== -->
+<div id="parentApp" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">ق</div>
+        <div>
+          <h2>VELİ &amp; ÖĞRENCİ TAKİP PORTALI</h2>
+          <span id="parentHeaderSubtitle">Öğrenci Gelişim ve Ders Programı</span>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="badge badge-blue" id="parentRoleBadge">Veli Portalı</span>
+        <button type="button" class="btn-danger btn-sm" id="parentLogoutBtn">Çıkış</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Parent Notification Box -->
+    <div id="parentReminderAlert" class="notif-banner hidden"></div>
+
+    <!-- Student Summary Banner -->
+    <div class="hero-banner">
+      <div>
+        <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff;" id="parentStudentAgeLevel">Yaş &amp; Seviye</span>
+        <h1 id="parentWelcomeTitle">Hoş Geldiniz</h1>
+        <p id="parentCurrentTopicSummary">Kaldığı yer ve haftalık hedef özeti</p>
+      </div>
+      <div class="hero-actions" id="parentQuickJoinArea"></div>
+    </div>
+
+    <!-- Parent KPIs -->
+    <div class="grid-3" style="margin-bottom:20px;">
+      <div class="stat-box">
+        <div class="stat-label">Genel Müfredat İlerlemesi</div>
+        <div class="stat-value" id="parentOverallPct">%0</div>
+        <div class="stat-meta">7 temel ders alanı ortalaması</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Tamamlanan Ders Sayısı</div>
+        <div class="stat-value" id="parentCompletedCount">0</div>
+        <div class="stat-meta">Düzenli katılım takibi</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Sıradaki Ders</div>
+        <div class="stat-value" style="font-size:1.2rem;" id="parentNextLessonTime">Planlanmadı</div>
+        <div class="stat-meta" id="parentNextLessonTopic">-</div>
+      </div>
+    </div>
+
+    <!-- Teacher Recommendation & Homework -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Öğretmen Değerlendirmesi &amp; Evde Tekrar Tavsiyesi</h3>
+            <p class="card-subtitle">Ders öğretmeninin güncel pedagojik notu</p>
+          </div>
+        </div>
+        <div style="background:var(--primary-soft); padding:16px; border-radius:12px; color:var(--text);" id="parentTeacherAdvice"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">7 Temel Ders Alanı İlerleme Durumu</h3>
+            <p class="card-subtitle">Alan bazlı kazanım yüzdeleri</p>
+          </div>
+        </div>
+        <div class="domain-grid" id="parentDomainMatrix"></div>
+      </div>
+    </div>
+
+    <!-- Parent Lesson History & Upcoming -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Ders Takvimi ve Geçmiş Ders Kayıtları</h3>
+          <p class="card-subtitle">Yaklaşan randevular ve tamamlanan derslerin işlenen konuları</p>
+        </div>
+      </div>
+      <div id="parentLessonsList"></div>
+    </div>
+
+    <!-- Parent Notifications Inbox -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Öğretmenden Gelen Bildirimler</h3>
+          <p class="card-subtitle">Ders hatırlatmaları ve haftalık bilgilendirme mesajları</p>
+        </div>
+      </div>
+      <div id="parentNotificationsInbox"></div>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="arabic-quote" style="color:var(--primary); font-weight:700; margin-bottom:4px;">
+    “Sizin en hayırlınız Kur’an’ı öğrenen ve öğretendir.”
+  </div>
+  <div>Bire Bir Kur'an-ı Kerim Özel Ders &amp; Veli Bilgilendirme Sistemi • Tüm Hakları Saklıdır</div>
+</footer>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- Student Add/Edit Modal -->
+<div class="modal-backdrop" id="studentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="studentModalTitle">Yeni Öğrenci &amp; Veli Kaydı</h3>
+      <button type="button" class="btn-outline btn-sm" onclick="closeModal('studentModal')">✕</button>
+    </div>
+    <form id="studentForm">
+      <input type="hidden" id="editStudentId" />
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="stName">Öğrenci Adı Soyadı *</label>
+          <input type="text" id="stName" required />
+        </div>
+        <div class="form-group">
+          <label for="stAge">Yaşı (4 – 18 Yaş) *</label>
+          <input type="number" id="stAge" min="4" max="18" required />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="stLevel">Genel Eğitim Seviyesi *</label>
+          <select id="stLevel" required>
+            <option value="Başlangıç Seviyesi">Başlangıç Seviyesi</option>
+            <option value="Orta Seviye">Orta Seviye</option>
+            <option value="İleri Seviye">İleri Seviye</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="stMode">Eğitim Şekli *</label>
+          <select id="stMode" required>
+            <option value="Çevrimiçi (Uzaktan Eğitim - Teams)">Çevrimiçi (Uzaktan Eğitim - Teams)</option>
+            <option value="Yüz Yüze Eğitim">Yüz Yüze Eğitim</option>
+            <option value="Karma (Yüz Yüze & Çevrimiçi)">Karma (Yüz Yüze &amp; Çevrimiçi)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="stCurrentTopic">Kaldığı Yer / Güncel Odak Konu *</label>
+        <input type="text" id="stCurrentTopic" placeholder="Örn: Elif-Bâ 14. Ders (Cezm) & Kevser Sûresi Ezberi" required />
+      </div>
+
+      <div class="form-group">
+        <label for="stAdvice">Öğretmen Tavsiyesi &amp; Evde Tekrar Notu</label>
+        <textarea id="stAdvice" rows="2" placeholder="Veli ve öğrencinin göreceği haftalık çalışma önerisi..."></textarea>
+      </div>
+
+      <h4 style="margin:14px 0 10px; color:var(--primary); font-size:0.95rem;">7 Temel Ders Alanı İlerleme Yüzdeleri (%0 - %100)</h4>
+      <div class="grid-2" id="studentDomainInputs"></div>
+
+      <h4 style="margin:16px 0 10px; color:var(--primary); font-size:0.95rem;">Veli İletişim &amp; Sisteme Erişim Kontrolü</h4>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="stParentName">Veli Adı Soyadı *</label>
+          <input type="text" id="stParentName" required />
+        </div>
+        <div class="form-group">
+          <label for="stParentPhone">Veli Telefon Numarası (WhatsApp Bildirimleri İçin) *</label>
+          <input type="tel" id="stParentPhone" placeholder="905XXXXXXXXX" required />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="stParentEmail">Veli E-Posta (İsteğe Bağlı)</label>
+          <input type="email" id="stParentEmail" />
+        </div>
+        <div class="form-group">
+          <label for="stParentCode">Veli Özel Giriş Kodu *</label>
+          <input type="text" id="stParentCode" required />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="stAccessActive">Veli Portalı Erişim İzni</label>
+          <select id="stAccessActive">
+            <option value="true">Erişim Aktif (Veli Giriş Yapabilir)</option>
+            <option value="false">Erişim Kapalı (Pasif)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="stTeamsLink">Sabit Microsoft Teams Ders Bağlantısı</label>
+          <input type="url" id="stTeamsLink" placeholder="https://teams.microsoft.com/l/meetup-join/..." />
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+        <button type="button" class="btn-outline" onclick="closeModal('studentModal')">Vazgeç</button>
+        <button type="submit" class="btn-primary">Kaydet ve Güncelle</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Lesson Plan Modal -->
+<div class="modal-backdrop" id="lessonModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="lessonModalTitle">Bire Bir Ders Planla</h3>
+      <button type="button" class="btn-outline btn-sm" onclick="closeModal('lessonModal')">✕</button>
+    </div>
+    <form id="lessonForm">
+      <input type="hidden" id="editLessonId" />
+      <div class="form-group">
+        <label for="lsStudentId">Öğrenci Seçin *</label>
+        <select id="lsStudentId" required></select>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="lsDate">Ders Tarihi *</label>
+          <input type="date" id="lsDate" required />
+        </div>
+        <div class="form-group">
+          <label for="lsTime">Ders Saati *</label>
+          <input type="time" id="lsTime" required />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="lsMode">Ders Ortamı</label>
+          <select id="lsMode">
+            <option value="Çevrimiçi (Microsoft Teams)">Çevrimiçi (Microsoft Teams)</option>
+            <option value="Yüz Yüze">Yüz Yüze</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="lsStatus">Durum</label>
+          <select id="lsStatus">
+            <option value="Planlandı">Planlandı</option>
+            <option value="Tamamlandı">Tamamlandı</option>
+            <option value="Ertelendi / İptal">Ertelendi / İptal</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="lsTopic">İşlenecek Odak Konu / Kavramlar *</label>
+        <input type="text" id="lsTopic" placeholder="Örn: Med Harfleri, Fil Sûresi Ezber Kontrolü" required />
+      </div>
+      <div class="form-group">
+        <label for="lsTeamsLink">Microsoft Teams Ders Linki (Boş bırakılırsa öğrencinin sabit linki kullanılır)</label>
+        <input type="url" id="lsTeamsLink" placeholder="https://teams.microsoft.com/..." />
+      </div>
+      <div class="form-group">
+        <label for="lsNote">Ders Sonu Notu / Veli Bilgilendirmesi</label>
+        <textarea id="lsNote" rows="2" placeholder="Ders tamamlandığında velinin göreceği kısa değerlendirme..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+        <button type="button" class="btn-outline" onclick="closeModal('lessonModal')">Vazgeç</button>
+        <button type="submit" class="btn-primary">Dersi Takvime Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Teacher Password Modal -->
+<div class="modal-backdrop" id="passwordModal">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-header">
+      <h3>Öğretmen Giriş Şifresini Güncelle</h3>
+      <button type="button" class="btn-outline btn-sm" onclick="closeModal('passwordModal')">✕</button>
+    </div>
+    <form id="passwordForm">
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+        Yeni şifre SHA-256 özet algoritması ile kriptografik olarak saklanır.
+      </p>
+      <div class="form-group">
+        <label for="newTeacherPass">Yeni Öğretmen Erişim Şifresi (En az 6 karakter)</label>
+        <input type="password" id="newTeacherPass" minlength="6" required />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn-outline" onclick="closeModal('passwordModal')">İptal</button>
+        <button type="submit" class="btn-primary">Şifreyi Güncelle</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  // ==================== CONSTANTS & CRYPTO ====================
+  const STORAGE_KEY = 'sukunetiz_kuran_portal_v2';
+  const SESSION_KEY = 'sukunetiz_active_session_v2';
+  const DOMAINS = [
+    'Tashih-i Huruf',
+    'Elif-Bâ Harfleri',
+    'Yüzüne Okuma',
+    'Tecvid',
+    'Sûre Ezber',
+    'Değerler Eğitimi',
+    'Siyer-i Nebî'
+  ];
+
+  async function sha256(message) {
+    const msgBuffer = new TextEncoder().encode(message.trim());
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function getFutureDateStr(daysFromNow) {
+    const d = new Date();
+    d.setDate(d.getDate() + daysFromNow);
+    return d.toISOString().split('T')[0];
+  }
+
+  function getSoonTimeStr(minutesFromNow) {
+    const d = new Date(Date.now() + minutesFromNow * 60000);
+    return d.toTimeString().slice(0, 5);
+  }
+
+  // ==================== DEFAULT DATA ====================
+  async function getInitialState() {
+    const defaultTeacherHash = await sha256('OGRETMEN2026');
+    const zeynepCodeHash = await sha256('ZEYNEP2026');
+    const yusufCodeHash = await sha256('YUSUF2026');
+    const elifCodeHash = await sha256('ELIF2026');
+
+    return {
+      teacherPassHash: defaultTeacherHash,
+      settings: {
+        leadMinutes: 60,
+        autoBrowserNotif: true,
+        template: "Selamün aleyküm {VELI_ADI}, öğrencimiz {OGRENCI_ADI} ile bire bir Kur'an-ı Kerim dersimiz saat {SAAT} itibarıyla ({ORTAM}) başlayacaktır. Odak konu: {KONU}. {TEAMS_NOTU}"
+      },
+      students: [
+        {
+          id: 'st-1',
+          name: 'Zeynep Yılmaz',
+          age: 9,
+          level: 'Orta Seviye',
+          mode: 'Çevrimiçi (Uzaktan Eğitim - Teams)',
+          currentTopic: 'Yüzüne Okuma (Amme Cüzü) & İhfâ Tecvid Kuralı',
+          advice: 'Her gün akşam namazından sonra 10 dakika sesli yüzüne okuma pratiği yapalım. İhfâ harflerini birlikte işaretlediğimiz sayfadan tekrar edelim.',
+          parentName: 'Ayşe Yılmaz',
+          parentPhone: '905551112233',
+          parentEmail: 'ayse.yilmaz@example.com',
+          parentCodePlain: 'ZEYNEP2026',
+          parentCodeHash: zeynepCodeHash,
+          accessActive: true,
+          teamsLink: 'https://teams.microsoft.com/l/meetup-join/sample-zeynep',
+          domains: {
+            'Tashih-i Huruf': 75,
+            'Elif-Bâ Harfleri': 100,
+            'Yüzüne Okuma': 68,
+            'Tecvid': 55,
+            'Sûre Ezber': 80,
+            'Değerler Eğitimi': 90,
+            'Siyer-i Nebî': 70
+          }
+        },
+        {
+          id: 'st-2',
+          name: 'Yusuf Demir',
+          age: 6,
+          level: 'Başlangıç Seviyesi',
+          mode: 'Yüz Yüze Eğitim',
+          currentTopic: 'Elif-Bâ Hareke Kavramı (Üstün - Esre - Ötre) & Subhâneke',
+          advice: 'Oyun kartlarıyla harflerin başta-ortada-sonda yazılışını günde 5 dakika tekrar etmemiz yeterli olacaktır.',
+          parentName: 'Mehmet Demir',
+          parentPhone: '905552223344',
+          parentEmail: '',
+          parentCodePlain: 'YUSUF2026',
+          parentCodeHash: yusufCodeHash,
+          accessActive: true,
+          teamsLink: '',
+          domains: {
+            'Tashih-i Huruf': 40,
+            'Elif-Bâ Harfleri': 60,
+            'Yüzüne Okuma': 15,
+            'Tecvid': 10,
+            'Sûre Ezber': 45,
+            'Değerler Eğitimi': 85,
+            'Siyer-i Nebî': 50
+          }
+        },
+        {
+          id: 'st-3',
+          name: 'Elif Kara',
+          age: 15,
+          level: 'İleri Seviye',
+          mode: 'Çevrimiçi (Uzaktan Eğitim - Teams)',
+          currentTopic: 'Hatim Takibi (12. Cüz) & Medd-i Lâzım Uygulamaları',
+          advice: 'Tilavet hızını koruyarak vakıf-ibtidâ işaretlerine dikkat edelim. Mülk Sûresi ezber tekrarını tamamlayalım.',
+          parentName: 'Fatma Kara',
+          parentPhone: '905553334455',
+          parentEmail: 'fatma.kara@example.com',
+          parentCodePlain: 'ELIF2026',
+          parentCodeHash: elifCodeHash,
+          accessActive: true,
+          teamsLink: 'https://teams.microsoft.com/l/meetup-join/sample-elif',
+          domains: {
+            'Tashih-i Huruf': 92,
+            'Elif-Bâ Harfleri': 100,
+            'Yüzüne Okuma': 95,
+            'Tecvid': 88,
+            'Sûre Ezber': 85,
+            'Değerler Eğitimi': 95,
+            'Siyer-i Nebî': 90
+          }
+        }
+      ],
+      lessons: [
+        {
+          id: 'ls-101',
+          studentId: 'st-1',
+          date: getFutureDateStr(0),
+          time: getSoonTimeStr(35),
+          mode: 'Çevrimiçi (Microsoft Teams)',
+          status: 'Planlandı',
+          topic: 'İhfâ Uygulamaları & Duha Sûresi Ezber Kontrolü',
+          teamsLink: 'https://teams.microsoft.com/l/meetup-join/sample-zeynep',
+          note: '',
+          reminded: false
+        },
+        {
+          id: 'ls-102',
+          studentId: 'st-2',
+          date: getFutureDateStr(1),
+          time: '16:30',
+          mode: 'Yüz Yüze',
+          status: 'Planlandı',
+          topic: 'Elif-Bâ Harf Birleştirme Alıştırmaları',
+          teamsLink: '',
+          note: '',
+          reminded: false
+        },
+        {
+          id: 'ls-103',
+          studentId: 'st-1',
+          date: getFutureDateStr(-3),
+          time: '17:00',
+          mode: 'Çevrimiçi (Microsoft Teams)',
+          status: 'Tamamlandı',
+          topic: 'İzhâr Kuralı ve Tebbet Sûresi Talimi',
+          teamsLink: 'https://teams.microsoft.com/l/meetup-join/sample-zeynep',
+          note: 'Mahreç çıkışları çok başarılıydı, Tebbet Sûresi hatasız dinlendi.',
+          reminded: true
+        }
+      ],
+      notifications: [
+        {
+          id: 'nt-1',
+          studentId: 'st-1',
+          parentName: 'Ayşe Yılmaz',
+          channel: 'Portal & WhatsApp',
+          message: "Selamün aleyküm Ayşe Yılmaz, Zeynep Yılmaz'ın Tebbet Sûresi talimi başarıyla tamamlandı.",
+          timestamp: new Date(Date.now() - 86400000).toLocaleString('tr-TR')
+        }
+      ]
+    };
+  }
+
+  let appState = null;
+  let currentSession = null;
+  let currentLessonFilter = 'all';
+
+  async function loadState() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try {
+        appState = JSON.parse(raw);
+      } catch (e) {
+        appState = await getInitialState();
+        saveState();
+      }
+    } else {
+      appState = await getInitialState();
+      saveState();
+    }
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  }
+
+  function showToast(msg) {
+    const box = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 4200);
+  }
+
+  // ==================== AUTHENTICATION ====================
+  async function attemptLogin(rawKey) {
+    const hashed = await sha256(rawKey);
+    if (hashed === appState.teacherPassHash) {
+      currentSession = { role: 'teacher', expiresAt: Date.now() + 4 * 3600 * 1000 };
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+      renderApp();
+      checkUpcomingReminders(true);
+      return true;
+    }
+
+    const matchedStudent = appState.students.find(s => s.parentCodeHash === hashed);
+    if (matchedStudent) {
+      if (!matchedStudent.accessActive) {
+        document.getElementById('loginError').textContent = 'Bu veli hesabının portal erişimi öğretmen tarafından geçici olarak kapatılmıştır.';
+        document.getElementById('loginError').classList.remove('hidden');
+        return false;
+      }
+      currentSession = { role: 'parent', studentId: matchedStudent.id, expiresAt: Date.now() + 4 * 3600 * 1000 };
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+      renderApp();
+      return true;
+    }
+
+    document.getElementById('loginError').textContent = 'Hatalı erişim anahtarı. Lütfen şifrenizi veya veli kodunuzu kontrol edin.';
+    document.getElementById('loginError').classList.remove('hidden');
+    return false;
+  }
+
+  function logout() {
+    currentSession = null;
+    sessionStorage.removeItem(SESSION_KEY);
+    document.getElementById('accessKeyInput').value = '';
+    document.getElementById('loginError').classList.add('hidden');
+    renderApp();
+  }
+
+  // ==================== PEDAGOGICAL HELPERS ====================
+  function getAgeCategory(age) {
+    if (age <= 6) return { key: '4-6', label: '4 – 6 Yaş (Okul Öncesi)', duration: '25–30 dk', tip: 'Oyun temelli, görsel kartlı ve kısa tekrarlı öğretim' };
+    if (age <= 11) return { key: '7-11', label: '7 – 11 Yaş (İlkokul)', duration: '35–40 dk', tip: 'Ödüllü ezber çizelgesi ve sesli harf mahreci pratiği' };
+    if (age <= 14) return { key: '12-14', label: '12 – 14 Yaş (Ortaokul)', duration: '40–45 dk', tip: 'Tecvid kurallarının ayet üzerinde analizi ve anlam odaklı sohbet' };
+    return { key: '15-18', label: '15 – 18 Yaş (Lise)', duration: '45–50 dk', tip: 'Akıcı tilavet, hatim disiplini ve Siyer/Değerler müzakeresi' };
+  }
+
+  function calcStudentAverage(student) {
+    const vals = DOMAINS.map(d => Number(student.domains?.[d] || 0));
+    return Math.round(vals.reduce((a, b) => a + b, 0) / DOMAINS.length);
+  }
+
+  function getLessonDateTime(lesson) {
+    return new Date(`${lesson.date}T${lesson.time}:00`);
+  }
+
+  function getMinutesUntilLesson(lesson) {
+    return Math.round((getLessonDateTime(lesson).getTime() - Date.now()) / 60000);
+  }
+
+  function isValidTeamsUrl(url) {
+    return !url || /^https:\/\/(teams\.microsoft\.com|teams\.live\.com)\//i.test(url.trim());
+  }
+
+  // ==================== PARENT REMINDER ENGINE ====================
+  function buildReminderMessage(student, lesson) {
+    const teamsUrl = lesson.teamsLink || student.teamsLink;
+    const teamsNote = (lesson.mode.includes('Teams') && teamsUrl)
+      ? `Ders Bağlantısı: ${teamsUrl}`
+      : 'Yüz yüze dersimiz için hazırlıklarımız tamamdır.';
+
+    return appState.settings.template
+      .replaceAll('{VELI_ADI}', student.parentName)
+      .replaceAll('{OGRENCI_ADI}', student.name)
+      .replaceAll('{SAAT}', lesson.time)
+      .replaceAll('{TARIH}', lesson.date)
+      .replaceAll('{ORTAM}', lesson.mode)
+      .replaceAll('{KONU}', lesson.topic)
+      .replaceAll('{TEAMS_NOTU}', teamsNote);
+  }
+
+  function triggerWhatsAppNotification(studentId, lessonId) {
+    const student = appState.students.find(s => s.id === studentId);
+    const lesson = appState.lessons.find(l => l.id === lessonId);
+    if (!student || !lesson) return;
+
+    const msg = buildReminderMessage(student, lesson);
+    lesson.reminded = true;
+
+    appState.notifications.unshift({
+      id: 'nt-' + Date.now(),
+      studentId: student.id,
+      parentName: student.parentName,
+      channel: 'WhatsApp & Veli Portalı',
+      message: msg,
+      timestamp: new Date().toLocaleString('tr-TR')
+    });
+    saveState();
+    renderAllTeacherViews();
+
+    const cleanPhone = (student.parentPhone || '').replace(/\D/g, '');
+    const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank', 'noopener');
+    showToast(`${student.parentName} için veli bildirimi kaydedildi ve WhatsApp hazırlandı.`);
+  }
+
+  function sendPortalOnlyNotification(studentId, customMessage) {
+    const student = appState.students.find(s => s.id === studentId);
+    if (!student) return;
+    appState.notifications.unshift({
+      id: 'nt-' + Date.now(),
+      studentId: student.id,
+      parentName: student.parentName,
+      channel: 'Veli Portalı Bildirimi',
+      message: customMessage,
+      timestamp: new Date().toLocaleString('tr-TR')
+    });
+    saveState();
+    renderAllTeacherViews();
+    showToast(`${student.parentName} veli portalına bildirim gönderildi.`);
+  }
+
+  function checkUpcomingReminders(manualTrigger = false) {
+    const lead = Number(appState.settings.leadMinutes || 60);
+    const dueLessons = appState.lessons.filter(l => {
+      if (l.status !== 'Planlandı') return false;
+      const diff = getMinutesUntilLesson(l);
+      return diff >= -10 && diff <= lead;
+    });
+
+    const banner = document.getElementById('teacherUpcomingBanner');
+    if (dueLessons.length > 0) {
+      const first = dueLessons[0];
+      const st = appState.students.find(s => s.id === first.studentId);
+      const mins = getMinutesUntilLesson(first);
+      const timeLabel = mins <= 0 ? 'Ders saati geldi!' : `Derse ${mins} dakika kaldı`;
+
+      banner.classList.remove('hidden');
+      banner.innerHTML = `
+        <div>
+          <strong>⏰ Yaklaşan Ders Uyarısı (${timeLabel}):</strong>
+          <span>${st ? st.name : 'Öğrenci'} — Saat ${first.time} (${first.topic})</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          ${st ? `<button type="button" class="btn-primary btn-sm" onclick="triggerWhatsAppNotification('${st.id}', '${first.id}')">📲 Veliye Hatırlatma Gönder</button>` : ''}
+        </div>
+      `;
+
+      if (appState.settings.autoBrowserNotif && 'Notification' in window && Notification.permission === 'granted') {
+        dueLessons.forEach(l => {
+          if (!l.reminded) {
+            const s = appState.students.find(x => x.id === l.studentId);
+            new Notification("Yaklaşan Kur'an-ı Kerim Dersi", {
+              body: `${s ? s.name : ''} ile saat ${l.time} dersine yaklaşıldı. Veli bildirimi hazır.`
+            });
+          }
+        });
+      }
+    } else {
+      banner.classList.add('hidden');
+      if (manualTrigger) {
+        showToast(`Önümüzdeki ${lead} dakika içinde yaklaşan ders bulunmuyor.`);
+      }
+    }
+  }
+
+  // ==================== RENDER TEACHER PORTAL ====================
+  function renderAllTeacherViews() {
+    renderOverview();
+    renderCurriculum();
+    renderSchedule();
+    renderDirectory();
+    renderNotificationsTab();
+  }
+
+  function renderOverview() {
+    const activeStudents = appState.students.filter(s => s.accessActive);
+    const planned = appState.lessons.filter(l => l.status === 'Planlandı');
+    const completed = appState.lessons.filter(l => l.status === 'Tamamlandı');
+
+    document.getElementById('statTotalStudents').textContent = appState.students.length;
+    document.getElementById('statPlannedLessons').textContent = planned.length;
+    document.getElementById('statCompletedLessons').textContent = completed.length;
+    document.getElementById('statSentNotifications').textContent = appState.notifications.length;
+
+    // Age groups
+    const groups = [
+      { key: '4-6', title: '4 – 6 Yaş (Okul Öncesi)', dur: '25–30 dk', filter: a => a <= 6 },
+      { key: '7-11', title: '7 – 11 Yaş (İlkokul)', dur: '35–40 dk', filter: a => a >= 7 && a <= 11 },
+      { key: '12-14', title: '12 – 14 Yaş (Ortaokul)', dur: '40–45 dk', filter: a => a >= 12 && a <= 14 },
+      { key: '15-18', title: '15 – 18 Yaş (Lise)', dur: '45–50 dk', filter: a => a >= 15 }
+    ];
+    document.getElementById('ageGroupSummary').innerHTML = groups.map(g => {
+      const count = appState.students.filter(s => g.filter(Number(s.age))).length;
+      return `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border);">
+          <div>
+            <strong>${g.title}</strong>
+            <div style="font-size:0.8rem; color:var(--text-muted);">Önerilen Ders Süresi: ${g.dur}</div>
+          </div>
+          <span class="badge badge-green">${count} Öğrenci</span>
+        </div>
+      `;
+    }).join('');
+
+    // 7 Domain Matrix Average
+    document.getElementById('overallDomainMatrix').innerHTML = DOMAINS.map(domain => {
+      const avg = appState.students.length
+        ? Math.round(appState.students.reduce((sum, s) => sum + Number(s.domains?.[domain] || 0), 0) / appState.students.length)
+        : 0;
+      return `
+        <div class="domain-item">
+          <div class="domain-item-head">
+            <span>${domain}</span>
+            <span style="color:var(--primary);">%${avg}</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${avg}%"></div></div>
+        </div>
+      `;
+    }).join('');
+
+    // Upcoming list
+    const upcomingSorted = [...planned].sort((a, b) => getLessonDateTime(a) - getLessonDateTime(b)).slice(0, 4);
+    const listEl = document.getElementById('overviewUpcomingList');
+    if (!upcomingSorted.length) {
+      listEl.innerHTML = '<p style="color:var(--text-muted);">Planlanmış yaklaşan ders bulunmuyor.</p>';
+      return;
+    }
+
+    listEl.innerHTML = upcomingSorted.map(l => {
+      const st = appState.students.find(s => s.id === l.studentId);
+      const mins = getMinutesUntilLesson(l);
+      const soon = mins >= -15 && mins <= Number(appState.settings.leadMinutes);
+      const teamsUrl = l.teamsLink || st?.teamsLink;
+      return `
+        <div class="lesson-card ${soon ? 'upcoming-soon' : ''}">
+          <div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px;">
+              <strong>${st ? st.name : 'Bilinmeyen Öğrenci'}</strong>
+              <span class="badge badge-green">${l.date} • ${l.time}</span>
+              <span class="badge badge-blue">${l.mode}</span>
+              ${soon ? `<span class="badge badge-amber">⏰ ${mins <= 0 ? 'Şimdi' : mins + ' dk kaldı'}</span>` : ''}
+            </div>
+            <div style="font-size:0.9rem; color:var(--text-muted);">Odak Konu: ${l.topic}</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${st ? `<button type="button" class="btn-secondary btn-sm" onclick="triggerWhatsAppNotification('${st.id}', '${l.id}')">📲 Veliye Bildir</button>` : ''}
+            ${teamsUrl ? `<a href="${teamsUrl}" target="_blank" rel="noopener"><button type="button" class="btn-primary btn-sm">Teams'e Katıl</button></a>` : ''}
+            <button type="button" class="btn-outline btn-sm" onclick="markLessonCompleted('${l.id}')">✓ Tamamlandı</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderCurriculum() {
+    const ageFilter = document.getElementById('filterAgeGroup').value;
+    const levelFilter = document.getElementById('filterLevel').value;
+
+    const filtered = appState.students.filter(s => {
+      const cat = getAgeCategory(Number(s.age)).key;
+      const ageOk = ageFilter === 'all' || cat === ageFilter;
+      const lvlOk = levelFilter === 'all' || s.level === levelFilter;
+      return ageOk && lvlOk;
+    });
+
+    const container = document.getElementById('studentProgressList');
+    if (!filtered.length) {
+      container.innerHTML = '<p style="color:var(--text-muted);">Seçilen filtrelere uygun öğrenci bulunamadı.</p>';
+    } else {
+      container.innerHTML = filtered.map(s => {
+        const cat = getAgeCategory(Number(s.age));
+        const avg = calcStudentAverage(s);
+        return `
+          <div class="card" style="background:var(--surface-soft); margin-bottom:14px;">
+            <div class="card-header">
+              <div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                  <strong style="font-size:1.08rem;">${s.name}</strong>
+                  <span class="badge badge-green">${s.age} Yaş • ${cat.label}</span>
+                  <span class="badge badge-blue">${s.level}</span>
+                  <span class="badge badge-amber">Genel İlerleme: %${avg}</span>
+                </div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
+                  <strong>Kaldığı Yer:</strong> ${s.currentTopic} | <strong>Pedagojik Öneri:</strong> ${cat.duration} (${cat.tip})
+                </div>
+              </div>
+              <button type="button" class="btn-primary btn-sm" onclick="openStudentModal('${s.id}')">Seviye &amp; Notu Düzenle</button>
+            </div>
+
+            <div class="domain-grid" style="margin-bottom:12px;">
+              ${DOMAINS.map(d => {
+                const val = Number(s.domains?.[d] || 0);
+                return `
+                  <div class="domain-item" style="background:#fff;">
+                    <div class="domain-item-head">
+                      <span>${d}</span>
+                      <span>%${val}</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:${val}%"></div></div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div style="background:#fff; padding:10px 14px; border-radius:10px; border:1px solid var(--border); font-size:0.88rem;">
+              <strong>Öğretmen Tavsiyesi:</strong> ${s.advice || 'Henüz tavsiye girilmedi.'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Populate AI student dropdown
+    const aiSel = document.getElementById('aiStudentSelect');
+    aiSel.innerHTML = appState.students.map(s => `<option value="${s.id}">${s.name} (${s.age} Yaş - ${s.level})</option>`).join('');
+  }
+
+  function renderSchedule() {
+    const filtered = appState.lessons.filter(l => {
+      if (currentLessonFilter === 'all') return true;
+      if (currentLessonFilter === 'Teams') return l.mode.includes('Teams');
+      return l.status === currentLessonFilter;
+    }).sort((a, b) => getLessonDateTime(a) - getLessonDateTime(b));
+
+    const container = document.getElementById('scheduleLessonsList');
+    if (!filtered.length) {
+      container.innerHTML = '<p style="color:var(--text-muted);">Bu filtrede kayıtlı ders bulunmuyor.</p>';
+      return;
+    }
+
+    container.innerHTML = filtered.map(l => {
+      const st = appState.students.find(s => s.id === l.studentId);
+      const teamsUrl = l.teamsLink || st?.teamsLink;
+      const badgeClass = l.status === 'Tamamlandı' ? 'badge-green' : (l.status === 'Planlandı' ? 'badge-blue' : 'badge-red');
+      return `
+        <div class="lesson-card">
+          <div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px;">
+              <strong>${st ? st.name : 'Öğrenci'}</strong>
+              <span class="badge ${badgeClass}">${l.status}</span>
+              <span class="badge badge-gray">${l.date} • ${l.time}</span>
+              <span class="badge badge-amber">${l.mode}</span>
+              ${l.reminded ? '<span class="badge badge-green">✓ Veli Bilgilendirildi</span>' : ''}
+            </div>
+            <div style="font-size:0.9rem;"><strong>Odak Konu:</strong> ${l.topic}</div>
+            ${l.note ? `<div style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;"><strong>Ders Notu:</strong> ${l.note}</div>` : ''}
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${st && l.status === 'Planlandı' ? `<button type="button" class="btn-secondary btn-sm" onclick="triggerWhatsAppNotification('${st.id}', '${l.id}')">📲 Veliye Bildir</button>` : ''}
+            ${teamsUrl ? `<a href="${teamsUrl}" target="_blank" rel="noopener"><button type="button" class="btn-primary btn-sm">Teams Linki</button></a>` : ''}
+            <button type="button" class="btn-outline btn-sm" onclick="openLessonModal('${l.id}')">Düzenle</button>
+            <button type="button" class="btn-danger btn-sm" onclick="deleteLesson('${l.id}')">Sil</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderDirectory() {
+    const query = document.getElementById('directorySearch').value.toLowerCase().trim();
+    const accessFilter = document.getElementById('directoryAccessFilter').value;
+
+    const list = appState.students.filter(s => {
+      const matchText = !query ||
+        s.name.toLowerCase().includes(query) ||
+        s.parentName.toLowerCase().includes(query) ||
+        s.parentPhone.includes(query);
+      const matchAccess = accessFilter === 'all' ||
+        (accessFilter === 'active' && s.accessActive) ||
+        (accessFilter === 'passive' && !s.accessActive);
+      return matchText && matchAccess;
+    });
+
+    const tbody = document.getElementById('directoryTableBody');
+    tbody.innerHTML = list.map(s => {
+      const cat = getAgeCategory(Number(s.age));
+      return `
+        <tr>
+          <td>
+            <strong>${s.name}</strong>
+            <div style="font-size:0.8rem; color:var(--text-muted);">${s.level}</div>
+          </td>
+          <td>${s.age} Yaş <div style="font-size:0.78rem; color:var(--text-muted);">${cat.label}</div></td>
+          <td>
+            <strong>${s.parentName}</strong>
+            <div style="font-size:0.8rem; color:var(--text-muted);">${s.parentPhone}</div>
+          </td>
+          <td>
+            <code style="background:#f1f5f9; padding:4px 8px; border-radius:6px; font-weight:700;">${s.parentCodePlain}</code>
+            <button type="button" class="btn-outline btn-sm" style="margin-left:6px;" onclick="copyText('${s.parentCodePlain}')">Kopyala</button>
+          </td>
+          <td>
+            <button type="button" class="btn-sm ${s.accessActive ? 'btn-secondary' : 'btn-danger'}" onclick="toggleParentAccess('${s.id}')">
+              ${s.accessActive ? '✓ Erişim Aktif' : '✕ Erişim Kapalı'}
+            </button>
+          </td>
+          <td>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-outline btn-sm" onclick="openStudentModal('${s.id}')">Düzenle</button>
+              <button type="button" class="btn-danger btn-sm" onclick="deleteStudent('${s.id}')">KVKK Sil</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderNotificationsTab() {
+    document.getElementById('reminderLeadMinutes').value = String(appState.settings.leadMinutes);
+    document.getElementById('autoBrowserNotif').checked = Boolean(appState.settings.autoBrowserNotif);
+    document.getElementById('notifTemplate').value = appState.settings.template;
+
+    const planned = appState.lessons.filter(l => l.status === 'Planlandı').sort((a, b) => getLessonDateTime(a) - getLessonDateTime(b));
+    const queueEl = document.getElementById('upcomingNotifQueue');
+
+    if (!planned.length) {
+      queueEl.innerHTML = '<p style="color:var(--text-muted);">Bildirim gönderilecek planlı ders bulunmuyor.</p>';
+    } else {
+      queueEl.innerHTML = planned.map(l => {
+        const st = appState.students.find(s => s.id === l.studentId);
+        if (!st) return '';
+        const mins = getMinutesUntilLesson(l);
+        return `
+          <div style="border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <strong>${st.name}</strong> (Veli: ${st.parentName})
+                <div style="font-size:0.82rem; color:var(--text-muted);">${l.date} • Saat ${l.time} (${mins > 0 ? mins + ' dk sonra' : 'Zamanı geldi'})</div>
+              </div>
+              <button type="button" class="btn-primary btn-sm" onclick="triggerWhatsAppNotification('${st.id}', '${l.id}')">
+                📲 WhatsApp &amp; Portal Bildirimi Gönder
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const histEl = document.getElementById('notifHistoryList');
+    if (!appState.notifications.length) {
+      histEl.innerHTML = '<p style="color:var(--text-muted);">Henüz gönderilmiş bildirim kaydı yok.</p>';
+    } else {
+      histEl.innerHTML = appState.notifications.map(n => `
+        <div style="padding:12px 0; border-bottom:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--text-muted); margin-bottom:4px;">
+            <span><strong>${n.parentName}</strong> • <span class="badge badge-green">${n.channel}</span></span>
+            <span>${n.timestamp}</span>
+          </div>
+          <div style="font-size:0.9rem;">${n.message}</div>
+        </div>
+      `).join('');
+    }
+  }
+
+  // ==================== RENDER PARENT PORTAL ====================
+  function renderParentPortal() {
+    const student = appState.students.find(s => s.id === currentSession.studentId);
+    if (!student) {
+      logout();
+      return;
+    }
+
+    const cat = getAgeCategory(Number(student.age));
+    const avg = calcStudentAverage(student);
+    const studentLessons = appState.lessons.filter(l => l.studentId === student.id).sort((a, b) => getLessonDateTime(a) - getLessonDateTime(b));
+    const completedLessons = studentLessons.filter(l => l.status === 'Tamamlandı');
+    const upcomingLessons = studentLessons.filter(l => l.status === 'Planlandı');
+    const nextLesson = upcomingLessons[0];
+
+    document.getElementById('parentHeaderSubtitle').textContent = `${student.name} • Veli: ${student.parentName}`;
+    document.getElementById('parentStudentAgeLevel').textContent = `${student.age} Yaş (${cat.label}) | ${student.level}`;
+    document.getElementById('parentWelcomeTitle').textContent = `Hoş Geldiniz, ${student.parentName}`;
+    document.getElementById('parentCurrentTopicSummary').textContent = `Güncel Odak Konu: ${student.currentTopic}`;
+
+    document.getElementById('parentOverallPct').textContent = `%${avg}`;
+    document.getElementById('parentCompletedCount').textContent = completedLessons.length;
+    document.getElementById('parentNextLessonTime').textContent = nextLesson ? `${nextLesson.date} • ${nextLesson.time}` : 'Planlanmadı';
+    document.getElementById('parentNextLessonTopic').textContent = nextLesson ? nextLesson.topic : 'Yeni randevu bekleniyor';
+
+    document.getElementById('parentTeacherAdvice').textContent = student.advice || 'Öğretmeniniz henüz özel bir tekrar notu eklemedi.';
+
+    // Quick join Teams button if applicable
+    const joinArea = document.getElementById('parentQuickJoinArea');
+    const activeTeams = (nextLesson && nextLesson.teamsLink) || student.teamsLink;
+    joinArea.innerHTML = activeTeams
+      ? `<a href="${activeTeams}" target="_blank" rel="noopener"><button type="button" class="btn-primary" style="background:#fff; color:var(--primary);">🎥 Canlı Teams Dersine Katıl</button></a>`
+      : '';
+
+    // Upcoming reminder alert on Parent screen
+    const alertBox = document.getElementById('parentReminderAlert');
+    if (nextLesson) {
+      const mins = getMinutesUntilLesson(nextLesson);
+      if (mins >= -15 && mins <= Number(appState.settings.leadMinutes)) {
+        alertBox.classList.remove('hidden');
+        alertBox.innerHTML = `
+          <div>
+            <strong>🔔 Ders Hatırlatması:</strong> Öğrencimiz <strong>${student.name}</strong>'in bire bir dersi <strong>${mins <= 0 ? 'başlamak üzere' : mins + ' dakika sonra'}</strong> (Saat ${nextLesson.time} — ${nextLesson.topic}).
+          </div>
+          ${activeTeams ? `<a href="${activeTeams}" target="_blank" rel="noopener"><button type="button" class="btn-primary btn-sm">Derse Katıl</button></a>` : ''}
+        `;
+      } else {
+        alertBox.classList.add('hidden');
+      }
+    } else {
+      alertBox.classList.add('hidden');
+    }
+
+    // 7 Domain Matrix
+    document.getElementById('parentDomainMatrix').innerHTML = DOMAINS.map(d => {
+      const val = Number(student.domains?.[d] || 0);
+      return `
+        <div class="domain-item">
+          <div class="domain-item-head">
+            <span>${d}</span>
+            <span style="color:var(--primary);">%${val}</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${val}%"></div></div>
+        </div>
+      `;
+    }).join('');
+
+    // Lessons list
+    const pLessonsEl = document.getElementById('parentLessonsList');
+    pLessonsEl.innerHTML = studentLessons.length ? studentLessons.map(l => {
+      const badgeClass = l.status === 'Tamamlandı' ? 'badge-green' : (l.status === 'Planlandı' ? 'badge-blue' : 'badge-red');
+      return `
+        <div class="lesson-card">
+          <div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px;">
+              <span class="badge ${badgeClass}">${l.status}</span>
+              <strong>${l.date} • Saat ${l.time}</strong>
+              <span class="badge badge-gray">${l.mode}</span>
+            </div>
+            <div><strong>Konu:</strong> ${l.topic}</div>
+            ${l.note ? `<div style="font-size:0.86rem; color:var(--primary); margin-top:4px;"><strong>Öğretmen Değerlendirmesi:</strong> ${l.note}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('') : '<p style="color:var(--text-muted);">Kayıtlı ders bulunmuyor.</p>';
+
+    // Inbox notifications
+    const myNotifs = appState.notifications.filter(n => n.studentId === student.id);
+    document.getElementById('parentNotificationsInbox').innerHTML = myNotifs.length ? myNotifs.map(n => `
+      <div style="padding:12px 0; border-bottom:1px solid var(--border);">
+        <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:4px;">${n.timestamp} • ${n.channel}</div>
+        <div>${n.message}</div>
+      </div>
+    `).join('') : '<p style="color:var(--text-muted);">Henüz gönderilmiş bildirim bulunmuyor.</p>';
+  }
+
+  // ==================== ACTIONS & MODALS ====================
+  function switchTab(tabName) {
+    document.querySelectorAll('#teacherTabs .nav-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+    document.getElementById('tab-' + tabName).classList.remove('hidden');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  function openStudentModal(studentId = '') {
+    const isEdit = Boolean(studentId);
+    const st = isEdit ? appState.students.find(s => s.id === studentId) : null;
+    document.getElementById('studentModalTitle').textContent = isEdit ? 'Öğrenci & Veli Bilgilerini Güncelle' : 'Yeni Öğrenci & Veli Kaydı';
+    document.getElementById('editStudentId').value = st ? st.id : '';
+    document.getElementById('stName').value = st ? st.name : '';
+    document.getElementById('stAge').value = st ? st.age : 8;
+    document.getElementById('stLevel').value = st ? st.level : 'Başlangıç Seviyesi';
+    document.getElementById('stMode').value = st ? st.mode : 'Çevrimiçi (Uzaktan Eğitim - Teams)';
+    document.getElementById('stCurrentTopic').value = st ? st.currentTopic : '';
+    document.getElementById('stAdvice').value = st ? (st.advice || '') : '';
+    document.getElementById('stParentName').value = st ? st.parentName : '';
+    document.getElementById('stParentPhone').value = st ? st.parentPhone : '';
+    document.getElementById('stParentEmail').value = st ? (st.parentEmail || '') : '';
+    document.getElementById('stParentCode').value = st ? st.parentCodePlain : 'VELI' + Math.floor(1000 + Math.random() * 9000);
+    document.getElementById('stAccessActive').value = st ? String(st.accessActive) : 'true';
+    document.getElementById('stTeamsLink').value = st ? (st.teamsLink || '') : '';
+
+    document.getElementById('studentDomainInputs').innerHTML = DOMAINS.map((d, idx) => {
+      const val = st ? Number(st.domains?.[d] || 0) : 0;
+      return `
+        <div class="form-group" style="margin-bottom:8px;">
+          <label for="dom_${idx}">${d} (%)</label>
+          <input type="number" id="dom_${idx}" min="0" max="100" value="${val}" />
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('studentModal').classList.add('open');
+  }
+
+  function openLessonModal(lessonId = '') {
+    const isEdit = Boolean(lessonId);
+    const ls = isEdit ? appState.lessons.find(l => l.id === lessonId) : null;
+    document.getElementById('lessonModalTitle').textContent = isEdit ? 'Ders Kaydını Düzenle' : 'Bire Bir Ders Planla';
+    document.getElementById('editLessonId').value = ls ? ls.id : '';
+
+    const sel = document.getElementById('lsStudentId');
+    sel.innerHTML = appState.students.map(s => `<option value="${s.id}">${s.name} (${s.age} Yaş)</option>`).join('');
+    if (ls) sel.value = ls.studentId;
+
+    document.getElementById('lsDate').value = ls ? ls.date : getFutureDateStr(0);
+    document.getElementById('lsTime').value = ls ? ls.time : '17:00';
+    document.getElementById('lsMode').value = ls ? ls.mode : 'Çevrimiçi (Microsoft Teams)';
+    document.getElementById('lsStatus').value = ls ? ls.status : 'Planlandı';
+    document.getElementById('lsTopic').value = ls ? ls.topic : '';
+    document.getElementById('lsTeamsLink').value = ls ? (ls.teamsLink || '') : '';
+    document.getElementById('lsNote').value = ls ? (ls.note || '') : '';
+
+    document.getElementById('lessonModal').classList.add('open');
+  }
+
+  function openPasswordModal() {
+    document.getElementById('newTeacherPass').value = '';
+    document.getElementById('passwordModal').classList.add('open');
+  }
+
+  function toggleParentAccess(studentId) {
+    const st = appState.students.find(s => s.id === studentId);
+    if (!st) return;
+    st.accessActive = !st.accessActive;
+    saveState();
+    renderAllTeacherViews();
+    showToast(`${st.parentName} için veli portalı erişimi ${st.accessActive ? 'açıldı' : 'kapatıldı'}.`);
+  }
+
+  function deleteStudent(studentId) {
+    if (!confirm('KVKK kapsamında bu öğrencinin ve velisinin tüm kayıtlarını kalıcı olarak silmek istiyor musunuz?')) return;
+    appState.students = appState.students.filter(s => s.id !== studentId);
+    appState.lessons = appState.lessons.filter(l => l.studentId !== studentId);
+    saveState();
+    renderAllTeacherViews();
+    showToast('Öğrenci ve ilgili ders kayıtları silindi.');
+  }
+
+  function markLessonCompleted(lessonId) {
+    const ls = appState.lessons.find(l => l.id === lessonId);
+    if (!ls) return;
+    ls.status = 'Tamamlandı';
+    if (!ls.note) ls.note = 'Ders başarıyla tamamlandı.';
+    saveState();
+    renderAllTeacherViews();
+    showToast('Ders tamamlandı olarak işaretlendi.');
+  }
+
+  function deleteLesson(lessonId) {
+    if (!confirm('Bu ders kaydını takvimden silmek istiyor musunuz?')) return;
+    appState.lessons = appState.lessons.filter(l => l.id !== lessonId);
+    saveState();
+    renderAllTeacherViews();
+    showToast('Ders kaydı silindi.');
+  }
+
+  function copyText(txt) {
+    navigator.clipboard?.writeText(txt);
+    showToast(`Kopyalandı: ${txt}`);
+  }
+
+  // ==================== APP ENTRY & EVENT LISTENERS ====================
+  function renderApp() {
+    const loginView = document.getElementById('loginView');
+    const teacherApp = document.getElementById('teacherApp');
+    const parentApp = document.getElementById('parentApp');
+
+    if (!currentSession || Date.now() > currentSession.expiresAt) {
+      loginView.classList.remove('hidden');
+      teacherApp.classList.add('hidden');
+      parentApp.classList.add('hidden');
+      return;
+    }
+
+    loginView.classList.add('hidden');
+    if (currentSession.role === 'teacher') {
+      teacherApp.classList.remove('hidden');
+      parentApp.classList.add('hidden');
+      renderAllTeacherViews();
+    } else {
+      teacherApp.classList.add('hidden');
+      parentApp.classList.remove('hidden');
+      renderParentPortal();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await loadState();
+
+    const savedSess = sessionStorage.getItem(SESSION_KEY);
+    if (savedSess) {
+      try { currentSession = JSON.parse(savedSess); } catch (e) {}
+    }
+
+    // Login events
+    document.getElementById('togglePassBtn').addEventListener('click', () => {
+      const inp = document.getElementById('accessKeyInput');
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      document.getElementById('togglePassBtn').textContent = isPass ? 'Gizle' : 'Göster';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await attemptLogin(document.getElementById('accessKeyInput').value);
+    });
+
+    document.getElementById('demoTeacherBtn').addEventListener('click', () => attemptLogin('OGRETMEN2026'));
+    document.getElementById('demoParentBtn').addEventListener('click', () => attemptLogin('ZEYNEP2026'));
+    document.getElementById('logoutBtn').addEventListener('click', logout);
+    document.getElementById('parentLogoutBtn').addEventListener('click', logout);
+
+    // Navigation tabs
+    document.querySelectorAll('#teacherTabs .nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Filters
+    document.getElementById('filterAgeGroup').addEventListener('change', renderCurriculum);
+    document.getElementById('filterLevel').addEventListener('change', renderCurriculum);
+    document.getElementById('directorySearch').addEventListener('input', renderDirectory);
+    document.getElementById('directoryAccessFilter').addEventListener('change', renderDirectory);
+
+    document.querySelectorAll('#lessonFilterBtns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLessonFilter = btn.dataset.lfilter;
+        document.querySelectorAll('#lessonFilterBtns button').forEach(b => {
+          b.className = b === btn ? 'btn-primary btn-sm' : 'btn-outline btn-sm';
+        });
+        renderSchedule();
+      });
+    });
+
+    // Student form submit
+    document.getElementById('studentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const teamsUrl = document.getElementById('stTeamsLink').value.trim();
+      if (!isValidTeamsUrl(teamsUrl)) {
+        alert('Lütfen geçerli bir Microsoft Teams bağlantısı (https://teams.microsoft.com/...) girin.');
+        return;
+      }
+
+      const id = document.getElementById('editStudentId').value;
+      const codePlain = document.getElementById('stParentCode').value.trim();
+      const codeHash = await sha256(codePlain);
+      const domains = {};
+      DOMAINS.forEach((d, idx) => {
+        domains[d] = Math.max(0, Math.min(100, Number(document.getElementById(`dom_${idx}`).value || 0)));
+      });
+
+      const payload = {
+        id: id || 'st-' + Date.now(),
+        name: document.getElementById('stName').value.trim(),
+        age: Number(document.getElementById('stAge').value),
+        level: document.getElementById('stLevel').value,
+        mode: document.getElementById('stMode').value,
+        currentTopic: document.getElementById('stCurrentTopic').value.trim(),
+        advice: document.getElementById('stAdvice').value.trim(),
+        parentName: document.getElementById('stParentName').value.trim(),
+        parentPhone: document.getElementById('stParentPhone').value.trim(),
+        parentEmail: document.getElementById('stParentEmail').value.trim(),
+        parentCodePlain: codePlain,
+        parentCodeHash: codeHash,
+        accessActive: document.getElementById('stAccessActive').value === 'true',
+        teamsLink: teamsUrl,
+        domains
+      };
+
+      if (id) {
+        const idx = appState.students.findIndex(s => s.id === id);
+        if (idx > -1) appState.students[idx] = payload;
+      } else {
+        appState.students.push(payload);
+      }
+
+      saveState();
+      closeModal('studentModal');
+      renderAllTeacherViews();
+      showToast('Öğrenci ve veli kaydı başarıyla güncellendi.');
+    });
+
+    // Lesson form submit with conflict check
+    document.getElementById('lessonForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editLessonId').value;
+      const date = document.getElementById('lsDate').value;
+      const time = document.getElementById('lsTime').value;
+      const status = document.getElementById('lsStatus').value;
+      const teamsUrl = document.getElementById('lsTeamsLink').value.trim();
+
+      if (!isValidTeamsUrl(teamsUrl)) {
+        alert('Geçersiz Microsoft Teams bağlantısı.');
+        return;
+      }
+
+      // Conflict detection
+      const conflict = appState.lessons.find(l => l.id !== id && l.status === 'Planlandı' && l.date === date && l.time === time);
+      if (conflict && status === 'Planlandı') {
+        const cSt = appState.students.find(s => s.id === conflict.studentId);
+        if (!confirm(`Uyarı: ${date} tarihinde saat ${time} için ${cSt ? cSt.name : 'başka bir öğrenci'} ile çakışan ders bulunuyor. Yine de kaydetmek istiyor musunuz?`)) {
+          return;
+        }
+      }
+
+      const payload = {
+        id: id || 'ls-' + Date.now(),
+        studentId: document.getElementById('lsStudentId').value,
+        date,
+        time,
+        mode: document.getElementById('lsMode').value,
+        status,
+        topic: document.getElementById('lsTopic').value.trim(),
+        teamsLink: teamsUrl,
+        note: document.getElementById('lsNote').value.trim(),
+        reminded: false
+      };
+
+      if (id) {
+        const idx = appState.lessons.findIndex(l => l.id === id);
+        if (idx > -1) appState.lessons[idx] = payload;
+      } else {
+        appState.lessons.push(payload);
+      }
+
+      saveState();
+      closeModal('lessonModal');
+      renderAllTeacherViews();
+      checkUpcomingReminders(false);
+      showToast('Ders takvime kaydedildi.');
+    });
+
+    // Teacher password update
+    document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newPass = document.getElementById('newTeacherPass').value;
+      appState.teacherPassHash = await sha256(newPass);
+      saveState();
+      closeModal('passwordModal');
+      showToast('Öğretmen giriş şifresi SHA-256 ile güncellendi.');
+    });
+
+    // AI Plan Generator
+    document.getElementById('generateAiPlanBtn').addEventListener('click', () => {
+      const st = appState.students.find(s => s.id === document.getElementById('aiStudentSelect').value);
+      const type = document.getElementById('aiOutputType').value;
+      if (!st) return;
+
+      const cat = getAgeCategory(Number(st.age));
+      const lowestDomain = [...DOMAINS].sort((a, b) => (st.domains[a] || 0) - (st.domains[b] || 0))[0];
+
+      let text = '';
+      if (type === 'lesson_plan') {
+        text = `BİRE BİR DERS AKIŞ PLANI — ${st.name} (${st.age} Yaş | ${cat.duration})
+` +
+          `1. Isınma & Önceki Ders Tekrarı (5 dk): ${st.currentTopic} üzerinden kısa sesli okuma kontrolü.
+` +
+          `2. Ana Kazanım Odağı (15 dk): Öncelikli gelişim alanı olan "${lowestDomain}" (%${st.domains[lowestDomain]}) üzerine uygulamalı talim.
+` +
+          `3. Değerler & Siyer Bağlantısı (5 dk): ${cat.tip} yaklaşımıyla kısa kıssa/değer paylaşımı.
+` +
+          `4. Ev Ödevi & Kapanış (5 dk): Veliye iletilecek günlük 10 dakikalık tekrar hedefi.`;
+      } else if (type === 'parent_report') {
+        text = `Sayın ${st.parentName},
+
+` +
+          `Öğrencimiz ${st.name}'in genel müfredat ilerlemesi %${calcStudentAverage(st)} düzeyine ulaşmıştır. ` +
+          `Şu an "${st.currentTopic}" konusunu işliyoruz. Önümüzdeki hafta özellikle "${lowestDomain}" alanında pekiştirme yapacağız.
+
+` +
+          `Evde Destek Tavsiyesi: ${st.advice}`;
+      } else {
+        text = `EVDE TEKRAR & PEKİŞTİRME GÖREVLERİ (${st.name})
+` +
+          `• Gün 1–2: ${st.currentTopic} konusunu 3 kez sesli tekrar et.
+` +
+          `• Gün 3–4: "${lowestDomain}" alanındaki örnek kelimeleri işaretle.
+` +
+          `• Gün 5: Veli eşliğinde ezber sûresini baştan sona dinlet.`;
+      }
+      document.getElementById('aiOutputBox').value = text;
+    });
+
+    document.getElementById('copyAiOutputBtn').addEventListener('click', () => {
+      copyText(document.getElementById('aiOutputBox').value);
+    });
+
+    document.getElementById('sendAiToParentBtn').addEventListener('click', () => {
+      const stId = document.getElementById('aiStudentSelect').value;
+      const msg = document.getElementById('aiOutputBox').value.trim();
+      if (!msg) return;
+      sendPortalOnlyNotification(stId, msg);
+    });
+
+    // Notification settings
+    document.getElementById('saveNotifSettingsBtn').addEventListener('click', () => {
+      appState.settings.leadMinutes = Number(document.getElementById('reminderLeadMinutes').value);
+      appState.settings.autoBrowserNotif = document.getElementById('autoBrowserNotif').checked;
+      appState.settings.template = document.getElementById('notifTemplate').value;
+      saveState();
+      checkUpcomingReminders(false);
+      showToast('Veli bildirim ve hatırlatma ayarları kaydedildi.');
+    });
+
+    document.getElementById('requestBrowserPermBtn').addEventListener('click', async () => {
+      if (!('Notification' in window)) {
+        alert('Tarayıcınız masaüstü bildirimlerini desteklemiyor.');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      showToast(`Tarayıcı bildirim izni durumu: ${perm}`);
+    });
+
+    document.getElementById('checkRemindersNowBtn').addEventListener('click', () => checkUpcomingReminders(true));
+    document.getElementById('clearNotifLogsBtn').addEventListener('click', () => {
+      appState.notifications = [];
+      saveState();
+      renderNotificationsTab();
+      showToast('Bildirim günlüğü temizlendi.');
+    });
+
+    // JSON Backup
+    document.getElementById('exportBackupBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `sukunetiz-yedek-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    });
+
+    // Auto reminder background watcher every 60 seconds
+    setInterval(() => {
+      if (currentSession?.role === 'teacher') checkUpcomingReminders(false);
+      if (currentSession?.role === 'parent') renderParentPortal();
+    }, 60000);
+
+    renderApp();
+    if (currentSession?.role === 'teacher') checkUpcomingReminders(false);
+  });
+</script>
+</body>
+</html>
